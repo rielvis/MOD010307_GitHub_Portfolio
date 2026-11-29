@@ -1,47 +1,55 @@
-using System;
 using MicrogameCourse.Framework;
 using MicrogameCourse.Microgames;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class ShipController : MonoBehaviour
 {
-    private Rigidbody2D rb;
-    private Vector2 launchVector;
-    private float launchSpeed;
-    public bool hasLaunched;
+    
+    [Header("Game Variables")]
+    [SerializeField] private MG2GameManager gameManager;
+    [SerializeField] private MG2Session gameSession;
 
+    [Header("Player Variables")]
+    [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Transform nose;
     [SerializeField] private Transform back;
+    [SerializeField] private GameObject trajectoryLine;
 
-    [SerializeField] public MG2Session MicrogameSession;
+    [Header("Launch Variables")]
+    [SerializeField] private Vector2 launchVector;
+    [SerializeField] private float launchSpeed;
+    [SerializeField] public bool hasLaunched;
+    [SerializeField] private float flightTimer;
+    private float _flightTimer;
     
     void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();        
+        rb = GetComponent<Rigidbody2D>();
+        hasLaunched = false;
+        _flightTimer = flightTimer;
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
-        hasLaunched = false;
-        
-        // Randomise rotation within a certain range
-        SetRandomRotation();
-
-        // Initialise the launch vector
-        GetLaunchVector(); Debug.Log("Launch Vector: " + launchVector);
-        launchSpeed = 5;
+        SetRandomTransform();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        GetLaunchVector(); // Will update lV when changing it during play
+        if (!hasLaunched) return;
+        if (!gameManager.IsRunning) return;
+
+        gameSession.shipLinearVelocity = rb.linearVelocity;
+
+        FaceVelocity();
+        RunTimeout();
     }
 
-    private void SetRandomRotation()
+    public void SetRandomTransform()
     {
-        transform.rotation = Quaternion.Euler(0, 0, UnityEngine.Random.Range(-20, 20));
+        transform.position = new Vector3(Random.Range(-1, 1), -4, 0);
+        transform.rotation = Quaternion.Euler(0, 0, Random.Range(-20, 20));
+        GetLaunchVector();
     }
 
     private void GetLaunchVector()
@@ -52,7 +60,20 @@ public class ShipController : MonoBehaviour
     public void LaunchShip()
     {
         rb.linearVelocity = launchVector * launchSpeed;
+        trajectoryLine.SetActive(false);
         hasLaunched = true;
+    }
+
+    private void RunTimeout()
+    {
+        _flightTimer -= Time.deltaTime;
+
+        if (_flightTimer <= 0)
+        {
+            gameSession.losingText = $"The ship got stranded in orbit...\n\nYou helped the ship successfully {gameManager.localScore} times.";
+            gameManager.playerHasLost = true;
+            gameManager.Lose();
+        }
     }
 
     private void FaceVelocity() // taken from W3:B3 tutorial
@@ -71,12 +92,14 @@ public class ShipController : MonoBehaviour
     {
         if (trigger.name == "Destination")
         {
-            MicrogameSession.Finish(true);
-        }
+            gameManager.localScore += 1;
+            gameSession.rightPanelText = $"SCORE: {gameManager.localScore}";
 
-        if (trigger.name == "GravityField")
-        {
-            Debug.Log("Ship in gravity field!");
+            _flightTimer = flightTimer;
+            rb.linearVelocity = new Vector2(0, 0);
+            hasLaunched = false;
+            trajectoryLine.SetActive(true);
+            gameManager.ResetObjects();
         }
     }
 
@@ -84,7 +107,19 @@ public class ShipController : MonoBehaviour
     {
         if (area.name == "Area")
         {
-            MicrogameSession.Finish(false);
+            gameManager.playerHasLost = true;
+            gameSession.losingText = $"The ship flew away and is now lost in space forever...\n\nYou helped the ship successfully {gameManager.localScore} times.";
+            gameManager.Lose();
+        }
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "Planet")
+        {
+            gameManager.playerHasLost = true;
+            gameSession.losingText = $"The ship crashed into a planet...\n\nYou helped the ship successfully {gameManager.localScore} times.";
+            gameManager.Lose();
         }
     }
 }
