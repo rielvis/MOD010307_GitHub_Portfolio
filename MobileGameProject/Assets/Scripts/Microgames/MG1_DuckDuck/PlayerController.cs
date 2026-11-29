@@ -6,7 +6,7 @@ namespace MicrogameCourse.Microgames
 {
     public class PlayerController : MonoBehaviour
     {
-        [SerializeField] public GameController gameManager;
+        [SerializeField] public MG1GameManager gameManager;
 
         [Header("Player Input")]
         [SerializeField] public InputActionAsset InputActions;

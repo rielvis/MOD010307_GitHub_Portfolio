@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace MicrogameCourse.Microgames
 {
-    public class GameController : MicrogameBehaviour
+    public class MG1GameManager : MicrogameBehaviour
     {
         /// <summary>
         /// Game states, hunter spawning, waves/rounds measured as "hunter ammo"
@@ -15,7 +15,7 @@ namespace MicrogameCourse.Microgames
         
         private float hunterSpawnTimer;
         public int hunterCount;
-        public Text remainingHunterText;
+        // public Text remainingHunterText;
 
         public bool isPlayerHit;
 
@@ -36,7 +36,8 @@ namespace MicrogameCourse.Microgames
             {
                 Win();
             }
-            else if (isPlayerHit)
+            
+            if (isPlayerHit)
             {
                 Lose();
             }
@@ -60,7 +61,7 @@ namespace MicrogameCourse.Microgames
 
         public void SetRemainingHunterText()
         {
-            remainingHunterText.text = $"Hunters Remaining: {hunterCount}";
+            //remainingHunterText.text = $"Hunters Remaining: {hunterCount}";
         }
     }
 }

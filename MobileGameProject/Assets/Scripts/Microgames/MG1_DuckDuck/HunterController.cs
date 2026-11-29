@@ -19,12 +19,12 @@ namespace MicrogameCourse.Microgames
         [Header("Other")]
         [SerializeField] private float sizeLimit;
 
-        public GameController gameManager;
+        public MG1GameManager gameManager;
         private GameObject player;
 
         void Start()
         {
-            gameManager = GameObject.Find("GameManager").GetComponent<GameController>();
+            gameManager = GameObject.Find("GameManager").GetComponent<MG1GameManager>();
 
             // Begin a countdown to the "shot".
             shotTime = 5;
