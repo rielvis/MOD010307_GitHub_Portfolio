@@ -40,8 +40,8 @@ namespace MicrogameCourse.Framework
         [SerializeField] private GameObject resultPanel; 
             [SerializeField] private GameObject innerResultPanel;
             [SerializeField] private Text resultText;
-            [TextArea(3, 10)][SerializeField] private string winningText;
-            [TextArea(3, 10)][SerializeField] private string losingText;
+            [TextArea(3, 10)][SerializeField] public string winningText;
+            [TextArea(3, 10)][SerializeField] public string losingText;
 
 
         public virtual void Awake()
@@ -122,7 +122,7 @@ namespace MicrogameCourse.Framework
 
             resultPanel.SetActive(false);
             
-            game.Begin(this);
+            game.IsRunning = true;
         }
 
         public virtual void Update()

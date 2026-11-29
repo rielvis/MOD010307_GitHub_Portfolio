@@ -6,8 +6,6 @@ namespace MicrogameCourse.Microgames
 {
     public class MG4GameManager : MicrogameBehaviour
     {
-        public int score;
-        public Text scoreText;
         public SpriteRenderer playAreaSprite;
         public float scoreFeedbackTimer;
         public GameObject[] columns = new GameObject[5];
@@ -28,7 +26,13 @@ namespace MicrogameCourse.Microgames
 
         void Start()
         {
-            score = 0;
+            
+        }
+
+        public override void Begin(MicrogameSession session)
+        {
+            base.Begin(session);
+
             emptySlot = null;
             UpdateUI();
 
@@ -48,6 +52,11 @@ namespace MicrogameCourse.Microgames
 
         void Update()
         {
+            if (!IsRunning) return;
+
+            timer -= Time.deltaTime;
+            Session.leftPanelTextObject.text = $"TIMER: {timer:0.00}";
+            
             if (scoreFeedbackTimer > 0)
             {
                 playAreaSprite.color = new Color(0f, 1f, 0f);
@@ -56,6 +65,12 @@ namespace MicrogameCourse.Microgames
             else
             {
                 ResetSort();
+            }
+
+            if (timer <= 0)
+            {
+                Session.winningText = $"You sorted the columns {localScore} times in total!";
+                Win();
             }
         }
 
@@ -165,7 +180,7 @@ namespace MicrogameCourse.Microgames
         private void Score()
         {
             scoreFeedbackTimer = 0.5f;
-            score += 1;
+            localScore += 1;
             UpdateUI();
             columnsHaveBeenReset = false;
         }
@@ -214,7 +229,8 @@ namespace MicrogameCourse.Microgames
 
         private void UpdateUI()
         {
-            scoreText.text = $"SCORE: {score}";
+            Session.leftPanelTextObject.text = $"TIMER: {timer:0.00}";
+            Session.rightPanelTextObject.text = $"SCORE: {localScore}";
         }
     }
 }
