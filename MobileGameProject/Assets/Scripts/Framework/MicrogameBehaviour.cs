@@ -21,6 +21,7 @@ namespace MicrogameCourse.Framework
             Session = session;
             IsRunning = true;
             timer = 20f;
+            localScore = 0;
         }
 
         public virtual void End()
