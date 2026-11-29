@@ -1,42 +1,45 @@
-using System;
 using MicrogameCourse.Framework;
 using MicrogameCourse.Microgames;
+using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class ShipController : MonoBehaviour
 {
-    private Rigidbody2D rb;
-    private Vector2 launchVector;
-    private float launchSpeed;
-    public bool hasLaunched;
+    
+    [Header("Game Variables")]
+    [SerializeField] public MG2GameManager gameManager;
 
+    [Header("Player Variables")]
+    [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Transform nose;
     [SerializeField] private Transform back;
 
-    [SerializeField] public MG2Session MicrogameSession;
+    [Header("Launch Variables")]
+    [SerializeField] private Vector2 launchVector;
+    [SerializeField] private float launchSpeed;
+    [SerializeField] public bool hasLaunched;
+    [SerializeField] private float flightTimer;
+    private float _flightTimer;
     
     void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();        
+        rb = GetComponent<Rigidbody2D>();
+        hasLaunched = false;
+        _flightTimer = flightTimer;
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
-        hasLaunched = false;
-        
-        // Randomise rotation within a certain range
         SetRandomRotation();
-
-        // Initialise the launch vector
         GetLaunchVector(); Debug.Log("Launch Vector: " + launchVector);
-        launchSpeed = 5;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        GetLaunchVector(); // Will update lV when changing it during play
+        if (!hasLaunched) return;
+
+        FaceVelocity();
+        RunTimeout();
     }
 
     private void SetRandomRotation()
@@ -55,6 +58,16 @@ public class ShipController : MonoBehaviour
         hasLaunched = true;
     }
 
+    private void RunTimeout()
+    {
+        _flightTimer -= Time.deltaTime;
+
+        if (_flightTimer <= 0)
+        {
+            gameManager.Lose();
+        }
+    }
+
     private void FaceVelocity() // taken from W3:B3 tutorial
     {
         // Too slow to have a clear direction: keep the current rotation.
@@ -71,12 +84,9 @@ public class ShipController : MonoBehaviour
     {
         if (trigger.name == "Destination")
         {
-            MicrogameSession.Finish(true);
-        }
-
-        if (trigger.name == "GravityField")
-        {
-            Debug.Log("Ship in gravity field!");
+            gameManager.localScore += 1;
+            _flightTimer = flightTimer;
+            gameManager.Win();
         }
     }
 
@@ -84,7 +94,7 @@ public class ShipController : MonoBehaviour
     {
         if (area.name == "Area")
         {
-            MicrogameSession.Finish(false);
+            gameManager.Lose();
         }
     }
 }
