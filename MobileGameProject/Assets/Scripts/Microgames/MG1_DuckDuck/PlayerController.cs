@@ -14,7 +14,6 @@ namespace MicrogameCourse.Microgames
         private InputAction dartDown;
         private InputAction dartLeft;
         private InputAction dartRight;
-        private InputAction hunterSpawn;
 
         [Header("Player Physics, Speed, and Velocity")]
         [SerializeField] private Rigidbody2D pRigidbody;
@@ -40,7 +39,6 @@ namespace MicrogameCourse.Microgames
             dartDown = InputSystem.actions.FindAction("Down");
             dartLeft = InputSystem.actions.FindAction("Left");
             dartRight = InputSystem.actions.FindAction("Right");
-            hunterSpawn = InputSystem.actions.FindAction("Debug");
         }
 
         void Start()
@@ -58,11 +56,6 @@ namespace MicrogameCourse.Microgames
             SetPlayerSpeed();
             SwipeInputHandler();
             DartPlayer();
-
-            if (hunterSpawn.WasPressedThisFrame())
-            {
-                gameManager.SpawnHunter();
-            }
         }
 
         private void RandomisePlayerVelocity()
