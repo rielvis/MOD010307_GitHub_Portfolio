@@ -19,15 +19,15 @@ namespace MicrogameCourse.Microgames
         [Header("Other")]
         [SerializeField] private float sizeLimit;
 
-        public GameController gameManager;
+        public MG1GameManager gameManager;
         private GameObject player;
 
         void Start()
         {
-            gameManager = GameObject.Find("GameManager").GetComponent<GameController>();
+            gameManager = GameObject.Find("GameManager").GetComponent<MG1GameManager>();
 
             // Begin a countdown to the "shot".
-            shotTime = 5;
+            shotTime = gameManager.hunterShotTime;
             SetTimer(shotTime);
 
             // Set a random position within the play area.
@@ -53,11 +53,11 @@ namespace MicrogameCourse.Microgames
 
         private void RunTimer()
         {
-            if ((int)shotTimer >= 1)
+            if (shotTimer > 0)
             {
                 shotTimer -= Time.deltaTime;
             }
-            else if ((int)shotTimer <= 0)
+            else if (shotTimer <= 0)
             {
                 Shoot();
             }
@@ -65,20 +65,16 @@ namespace MicrogameCourse.Microgames
 
         private void Shoot()
         {
-            gameManager.hunterCount -= 1;
-            gameManager.SetRemainingHunterText();
-
             if (isPlayerSeen)
             {
-                Debug.Log("Player was hit!");
                 gameManager.isPlayerHit = true;
                 Destroy(gameObject);
             }
             else if (!isPlayerSeen)
             {
-                //Debug.Log("Player was not hit!");
                 gameManager.isPlayerHit = false;
                 Destroy(gameObject);
+                gameManager.localScore += 1;
             }
 
         }
@@ -89,7 +85,6 @@ namespace MicrogameCourse.Microgames
             {
                 player = collision.gameObject;
                 isPlayerSeen = true;
-                //Debug.Log("Player found!");
             }
         }
 
@@ -98,7 +93,6 @@ namespace MicrogameCourse.Microgames
             if (collision.gameObject.name == "Player" && gameManager.isPlayerHit == false)
             {
                 isPlayerSeen = false;
-                //Debug.Log("Player lost!");
             }
         }
     }
