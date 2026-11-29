@@ -5,14 +5,15 @@ using UnityEngine;
 
 public class GravityController : MonoBehaviour
 {
-    private Vector3 objVector;
-    private float distanceToCore;
-    [SerializeField] private float gravityStrength;
+    [SerializeField] private MG2GameManager gameManager;
+    [SerializeField] private ShipController ship;
+    [SerializeField] private Vector3 objVector;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        gravityStrength = 1f;
+        gameManager = GameObject.Find("GameManager").GetComponent<MG2GameManager>();
+        ship = GameObject.Find("Ship").GetComponent<ShipController>();
     }
 
     // Update is called once per frame
@@ -33,12 +34,7 @@ public class GravityController : MonoBehaviour
     void OnTriggerStay2D(Collider2D collider)
     {
         objVector = transform.position - collider.transform.position;
-        distanceToCore = (objVector.x + objVector.y) / 2;
-            // Need to fix this, incorrect according to Pythagoras
-
-        Debug.Log(objVector.normalized * (gravityStrength / distanceToCore));
         
-        collider.attachedRigidbody.AddForce(objVector.normalized * (gravityStrength), ForceMode2D.Impulse);
-
+        if (ship.hasLaunched) collider.attachedRigidbody.AddForce(objVector.normalized * (gameManager.planetGravityStrength), ForceMode2D.Impulse);
     }
 }
