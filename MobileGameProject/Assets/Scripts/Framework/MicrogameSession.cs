@@ -38,6 +38,7 @@ namespace MicrogameCourse.Framework
 
         [Header("Result Phase")] // visible during Phase.Result
         [SerializeField] private GameObject resultPanel; 
+            [SerializeField] private GameObject innerResultPanel;
             [SerializeField] private Text resultText;
             [TextArea(3, 10)][SerializeField] private string winningText;
             [TextArea(3, 10)][SerializeField] private string losingText;
@@ -67,6 +68,7 @@ namespace MicrogameCourse.Framework
             player.SetActive(false);
 
             resultPanel.GetComponent<Image>().color = secondaryGameColor;
+            innerResultPanel.GetComponent<Image>().color = secondaryGameColor;
             resultPanel.SetActive(false);
         }
 
@@ -146,6 +148,7 @@ namespace MicrogameCourse.Framework
 
             game.End();
             resultText.text = won ? winningText : losingText;
+            resultPanel.GetComponent<Image>().color = won ? new Color(0f, 1f, 0f) : new Color(1f, 0f, 0f);
         }
     }
 }
