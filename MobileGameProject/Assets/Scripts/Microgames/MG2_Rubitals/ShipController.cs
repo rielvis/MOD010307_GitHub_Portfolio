@@ -1,6 +1,5 @@
 using MicrogameCourse.Framework;
 using MicrogameCourse.Microgames;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class ShipController : MonoBehaviour
@@ -14,6 +13,7 @@ public class ShipController : MonoBehaviour
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Transform nose;
     [SerializeField] private Transform back;
+    [SerializeField] private GameObject trajectoryLine;
 
     [Header("Launch Variables")]
     [SerializeField] private Vector2 launchVector;
@@ -31,8 +31,7 @@ public class ShipController : MonoBehaviour
 
     void Start()
     {
-        SetRandomRotation();
-        GetLaunchVector(); Debug.Log("Launch Vector: " + launchVector);
+        SetRandomTransform();
     }
 
     void Update()
@@ -43,9 +42,11 @@ public class ShipController : MonoBehaviour
         RunTimeout();
     }
 
-    private void SetRandomRotation()
+    public void SetRandomTransform()
     {
-        transform.rotation = Quaternion.Euler(0, 0, UnityEngine.Random.Range(-20, 20));
+        transform.position = new Vector3(Random.Range(-1, 1), -4, 0);
+        transform.rotation = Quaternion.Euler(0, 0, Random.Range(-20, 20));
+        GetLaunchVector();
     }
 
     private void GetLaunchVector()
@@ -56,6 +57,7 @@ public class ShipController : MonoBehaviour
     public void LaunchShip()
     {
         rb.linearVelocity = launchVector * launchSpeed;
+        trajectoryLine.SetActive(false);
         hasLaunched = true;
     }
 
@@ -65,7 +67,8 @@ public class ShipController : MonoBehaviour
 
         if (_flightTimer <= 0)
         {
-            gameSession.losingText = "The ship got stranded in orbit...";
+            gameSession.losingText = $"The ship got stranded in orbit...\n\nYou helped the ship successfully {gameManager.localScore} times.";
+            gameManager.playerHasLost = true;
             gameManager.Lose();
         }
     }
@@ -87,13 +90,13 @@ public class ShipController : MonoBehaviour
         if (trigger.name == "Destination")
         {
             gameManager.localScore += 1;
+            gameSession.rightPanelText = $"SCORE: {gameManager.localScore}";
 
-            // Reset positioning of stuff to play again while the timer is still over 0
             _flightTimer = flightTimer;
-
-            // Want to do the following only after the game's time runs out.
-            gameSession.winningText = $"You helped the ship reach its destination {gameManager.localScore} times!";
-            gameManager.Win();
+            rb.linearVelocity = new Vector2(0, 0);
+            hasLaunched = false;
+            trajectoryLine.SetActive(true);
+            gameManager.ResetObjects();
         }
     }
 
@@ -101,7 +104,8 @@ public class ShipController : MonoBehaviour
     {
         if (area.name == "Area")
         {
-            gameSession.losingText = "The ship flew away and is now lost in space forever...";
+            gameManager.playerHasLost = true;
+            gameSession.losingText = $"The ship flew away and is now lost in space forever...\n\nYou helped the ship successfully {gameManager.localScore} times.";
             gameManager.Lose();
         }
     }
@@ -110,7 +114,8 @@ public class ShipController : MonoBehaviour
     {
         if (collision.gameObject.tag == "Planet")
         {
-            gameSession.losingText = "The ship crashed into a planet...";
+            gameManager.playerHasLost = true;
+            gameSession.losingText = $"The ship crashed into a planet...\n\nYou helped the ship successfully {gameManager.localScore} times.";
             gameManager.Lose();
         }
     }
