@@ -10,7 +10,6 @@ namespace MicrogameCourse.Microgames
         [Header("Game Variables")]
         [SerializeField] public Camera cam;
         [SerializeField] private GameObject targetPrefab;
-        [SerializeField] private int scoreToWin;
 
         [Header("Timing Variables")]
         [SerializeField] private float maxSpawnTimerDuration;
@@ -31,6 +30,8 @@ namespace MicrogameCourse.Microgames
         {
             targetSpawnTimer = maxSpawnTimerDuration / 2;
             playerStateChangeTimer = maxPlayerStateChangeTimerDuration;
+            Session.leftPanelTextObject.text = $"TIME: {timer:0.00}";
+            Session.rightPanelTextObject.text = $"SCORE: {localScore}";
         }
 
         public override void Begin(MicrogameSession session)
@@ -50,20 +51,24 @@ namespace MicrogameCourse.Microgames
             timer -= Time.deltaTime;
             Session.leftPanelTextObject.text = $"TIME: {timer:0.00}";
 
-            if (localScore >= scoreToWin)
+            if (timer <= 0)
             {
-                Win();
-            }
-            else if (timer <= 0)
-            {
-                Lose();
+                if (localScore > 0)
+                {
+                    Session.winningText = $"You scored {localScore} points!";
+                    Win();
+                }
+                else if (localScore <= 0)
+                {
+                    Session.losingText = $"You scored {localScore} points...";
+                    Lose();
+                }
             }
         }
 
         private void SetPlayerState()
         {
             playerState = UnityEngine.Random.Range(0, 2) == 0 ? TypeState.Red : TypeState.Green;
-            Debug.Log("Player state is " + playerState);
             SetBackgroundColor();
         }
 
