@@ -26,15 +26,15 @@ namespace MicrogameCourse.Framework
             [SerializeField] private Text pauseText;
 
         [Header("Playing Phase")] // visible during Phase.Playing
-        [SerializeField] private GameObject playArea;
-        [SerializeField] private GameObject playUI;
-            [SerializeField] private GameObject leftPanel;
-            [SerializeField] private Text leftPanelTextObject;
-            [SerializeField] private string leftPanelText;
-            [SerializeField] private GameObject rightPanel;
-            [SerializeField] private Text rightPanelTextObject;
-            [SerializeField] private string rightPanelText;
-        [SerializeField] private GameObject player;
+        [SerializeField] public GameObject playArea;
+        [SerializeField] public GameObject playUI;
+            [SerializeField] public GameObject leftPanel;
+            [SerializeField] public Text leftPanelTextObject;
+            [SerializeField] public string leftPanelText;
+            [SerializeField] public GameObject rightPanel;
+            [SerializeField] public Text rightPanelTextObject;
+            [SerializeField] public string rightPanelText;
+        [SerializeField] public GameObject player;
 
         [Header("Result Phase")] // visible during Phase.Result
         [SerializeField] private GameObject resultPanel; 
