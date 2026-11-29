@@ -7,18 +7,17 @@ namespace MicrogameCourse.Microgames
 {
     public class MG3GameManager : MicrogameBehaviour
     {
+        [Header("Game Variables")]
         [SerializeField] public Camera cam;
-        [SerializeField] public Text gameTimerText;
-        [SerializeField] public Text stateChangeTimerText;
-        [SerializeField] public Text scoreText;
         [SerializeField] private GameObject targetPrefab;
+        [SerializeField] private int scoreToWin;
+
+        [Header("Timing Variables")]
         [SerializeField] private float maxSpawnTimerDuration;
         [SerializeField] private float maxPlayerStateChangeTimerDuration;
-        private float targetSpawnTimer;
-        public float playerStateChangeTimer;
-        public float gameTimer;
-        public int playerScore;
-        private int scoreToWin;
+        [SerializeField] private float targetSpawnTimer;
+        [SerializeField] public float playerStateChangeTimer;
+        
 
         public enum TypeState
         {
@@ -32,9 +31,6 @@ namespace MicrogameCourse.Microgames
         {
             targetSpawnTimer = maxSpawnTimerDuration / 2;
             playerStateChangeTimer = maxPlayerStateChangeTimerDuration;
-            gameTimer = 30;
-            playerScore = 0;
-            scoreToWin = 5;
         }
 
         public override void Begin(MicrogameSession session)
@@ -45,20 +41,20 @@ namespace MicrogameCourse.Microgames
 
         void Update()
         {
-            if (IsRunning == true)
-            {
-                TargetSpawnCycle(1);
-                CyclePlayerState();
+            if (!IsRunning) return;
 
-                gameTimer -= Time.deltaTime;
-                gameTimerText.text = $"TIME: {gameTimer:0.0}";
-            }
+            timer -= Time.deltaTime;
+            
+            TargetSpawnCycle(1);
+            CyclePlayerState();
+            timer -= Time.deltaTime;
+            Session.leftPanelTextObject.text = $"TIME: {timer:0.00}";
 
-            if (playerScore >= scoreToWin)
+            if (localScore >= scoreToWin)
             {
                 Win();
             }
-            else if (gameTimer <= 0)
+            else if (timer <= 0)
             {
                 Lose();
             }
@@ -74,8 +70,6 @@ namespace MicrogameCourse.Microgames
         private void CyclePlayerState()
         {
             playerStateChangeTimer -= Time.deltaTime;
-            stateChangeTimerText.text = $"CHANGE IN: {playerStateChangeTimer:0.00}";
-            //Debug.Log(playerStateChangeTimer);
 
             if (playerStateChangeTimer <= 1)
             {
@@ -131,13 +125,13 @@ namespace MicrogameCourse.Microgames
         {
             if (hitCorrectTarget)
             {
-                playerScore += 1;
-                scoreText.text = $"SCORE: {playerScore}";
+                localScore += 1;
+                Session.rightPanelTextObject.text = $"SCORE: {localScore}";
             }
             else
             {
-                playerScore -= 1;
-                scoreText.text = $"SCORE: {playerScore}";
+                localScore -= 1;
+                Session.rightPanelTextObject.text = $"SCORE: {localScore}";
             }
         }
     }
