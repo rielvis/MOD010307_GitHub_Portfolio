@@ -39,6 +39,8 @@ public class ShipController : MonoBehaviour
         if (!hasLaunched) return;
         if (!gameManager.IsRunning) return;
 
+        gameSession.shipLinearVelocity = rb.linearVelocity;
+
         FaceVelocity();
         RunTimeout();
     }

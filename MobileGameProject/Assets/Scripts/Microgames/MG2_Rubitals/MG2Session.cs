@@ -5,7 +5,7 @@ namespace MicrogameCourse.Microgames
 {
     public class MG2Session : MicrogameSession
     {
-        [SerializeField] private Vector2 shipLinearVelocity;
+        [SerializeField] public Vector2 shipLinearVelocity;
 
         public override void ResumeGame()
         {
