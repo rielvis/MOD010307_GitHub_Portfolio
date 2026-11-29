@@ -13,7 +13,7 @@ namespace MicrogameCourse.Framework
         [SerializeField] private GameObject gameTitlePanel;
         [SerializeField] private Text gameTitleTextObject;
         [SerializeField] private string gameTitleText;
-        [SerializeField] private Color primaryGameColor;
+        [SerializeField] public Color primaryGameColor;
         [SerializeField] private Color secondaryGameColor;
 
         [Header("Ready Phase")] // visible during Phase.Ready
@@ -40,8 +40,8 @@ namespace MicrogameCourse.Framework
         [SerializeField] private GameObject resultPanel; 
             [SerializeField] private GameObject innerResultPanel;
             [SerializeField] private Text resultText;
-            [TextArea(3, 10)][SerializeField] private string winningText;
-            [TextArea(3, 10)][SerializeField] private string losingText;
+            [TextArea(3, 10)][SerializeField] public string winningText;
+            [TextArea(3, 10)][SerializeField] public string losingText;
 
 
         public virtual void Awake()

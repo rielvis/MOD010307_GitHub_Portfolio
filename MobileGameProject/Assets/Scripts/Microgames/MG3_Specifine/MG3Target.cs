@@ -3,7 +3,7 @@ using UnityEngine.Rendering;
 using UnityEngine.EventSystems;
 using MicrogameCourse.Microgames;
 
-public class MG3Target : MonoBehaviour, IPointerClickHandler
+public class MG3Target : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
     public MG3GameManager gameManager;
     public enum TargetType
@@ -46,7 +46,7 @@ public class MG3Target : MonoBehaviour, IPointerClickHandler
         RunLife();
     }
 
-    public void OnPointerClick(PointerEventData eventData)
+    public void OnPointerDown(PointerEventData eventData)
     {
         //Debug.Log("Target tapped!");
 
@@ -67,6 +67,11 @@ public class MG3Target : MonoBehaviour, IPointerClickHandler
             Debug.Log("Wrong target!");
             gameManager.UpdateScore(false);
         }
+    }
+
+    public void OnPointerUp(PointerEventData data)
+    {
+        
     }
 
     private void SetTargetAttributes()
