@@ -37,6 +37,7 @@ public class ShipController : MonoBehaviour
     void Update()
     {
         if (!hasLaunched) return;
+        if (!gameManager.IsRunning) return;
 
         FaceVelocity();
         RunTimeout();
