@@ -30,13 +30,13 @@ namespace MicrogameCourse.Microgames
         {
             targetSpawnTimer = maxSpawnTimerDuration / 2;
             playerStateChangeTimer = maxPlayerStateChangeTimerDuration;
-            Session.leftPanelTextObject.text = $"TIME: {timer:0.00}";
-            Session.rightPanelTextObject.text = $"SCORE: {localScore}";
         }
 
         public override void Begin(MicrogameSession session)
         {
             base.Begin(session);
+            Session.leftPanelTextObject.text = $"TIME: {timer:0.00}";
+            Session.rightPanelTextObject.text = $"SCORE: {localScore}";
             SetPlayerState();
         }
 
@@ -48,7 +48,6 @@ namespace MicrogameCourse.Microgames
             
             TargetSpawnCycle(1);
             CyclePlayerState();
-            timer -= Time.deltaTime;
             Session.leftPanelTextObject.text = $"TIME: {timer:0.00}";
 
             if (timer <= 0)

@@ -13,7 +13,7 @@ namespace MicrogameCourse.Framework
         [SerializeField] private GameObject gameTitlePanel;
         [SerializeField] private Text gameTitleTextObject;
         [SerializeField] private string gameTitleText;
-        [SerializeField] private Color primaryGameColor;
+        [SerializeField] public Color primaryGameColor;
         [SerializeField] private Color secondaryGameColor;
 
         [Header("Ready Phase")] // visible during Phase.Ready
@@ -122,7 +122,7 @@ namespace MicrogameCourse.Framework
 
             resultPanel.SetActive(false);
             
-            game.Begin(this);
+            game.IsRunning = true;
         }
 
         public virtual void Update()

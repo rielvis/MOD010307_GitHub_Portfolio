@@ -168,7 +168,6 @@ MonoBehaviour:
   localScore: 0
   cam: {fileID: 1672124840}
   targetPrefab: {fileID: 5358474789995962164, guid: 9340ad5a9b3f7424d9e9b5d436456495, type: 3}
-  scoreToWin: 5
   maxSpawnTimerDuration: 2
   maxPlayerStateChangeTimerDuration: 6
   targetSpawnTimer: 0
@@ -2212,7 +2211,7 @@ MonoBehaviour:
     m_BestFit: 0
     m_MinSize: 5
     m_MaxSize: 60
-    m_Alignment: 1
+    m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
