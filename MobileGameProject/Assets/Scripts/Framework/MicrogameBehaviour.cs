@@ -28,15 +28,14 @@ namespace MicrogameCourse.Framework
             IsRunning = false;
         }
 
-        protected void Win()
+        public void Win()
         {
             if (IsRunning == true) Session.Finish(true);
         }
 
-        protected void Lose()
+        public void Lose()
         {
             if (IsRunning == true) Session.Finish(false);
         }
     }
 }
-
