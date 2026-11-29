@@ -5,7 +5,10 @@ namespace MicrogameCourse.Framework
     public abstract class MicrogameBehaviour : MonoBehaviour
     {
         // Microgame session
+        [Header("MicrogameBehaviour Variables")]
         public bool IsRunning;
+        public float timer;
+        public int localScore; // per each Microgame instance
         protected MicrogameSession Session {get; private set;}
 
         void Start()
@@ -17,6 +20,7 @@ namespace MicrogameCourse.Framework
         {
             Session = session;
             IsRunning = true;
+            timer = 20f;
         }
 
         public virtual void End()
@@ -35,4 +39,3 @@ namespace MicrogameCourse.Framework
         }
     }
 }
-
