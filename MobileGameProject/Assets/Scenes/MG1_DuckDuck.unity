@@ -1581,7 +1581,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &692262550
 Transform:
   m_ObjectHideFlags: 0
@@ -2486,10 +2486,11 @@ MonoBehaviour:
   timer: 0
   localScore: 0
   globalScore: 0
-  hunterPrefab: {fileID: 3755713017392008553, guid: b366a83db65b20647a5a04a2687fd96c, type: 3}
-  maxHunterSpawnTimerDuration: 3
-  hunterCount: 10
   isPlayerHit: 0
+  hunterPrefab: {fileID: 3755713017392008553, guid: b366a83db65b20647a5a04a2687fd96c, type: 3}
+  hunterSpawnDelay: 1.5
+  hunterShotTime: 4
+  hunterSpawnTimer: 0
 --- !u!1 &1012288762
 GameObject:
   m_ObjectHideFlags: 0
