@@ -7,7 +7,8 @@ public class ShipController : MonoBehaviour
 {
     
     [Header("Game Variables")]
-    [SerializeField] public MG2GameManager gameManager;
+    [SerializeField] private MG2GameManager gameManager;
+    [SerializeField] private MG2Session gameSession;
 
     [Header("Player Variables")]
     [SerializeField] private Rigidbody2D rb;
@@ -64,6 +65,7 @@ public class ShipController : MonoBehaviour
 
         if (_flightTimer <= 0)
         {
+            gameSession.losingText = "The ship got stranded in orbit...";
             gameManager.Lose();
         }
     }
@@ -85,7 +87,12 @@ public class ShipController : MonoBehaviour
         if (trigger.name == "Destination")
         {
             gameManager.localScore += 1;
+
+            // Reset positioning of stuff to play again while the timer is still over 0
             _flightTimer = flightTimer;
+
+            // Want to do the following only after the game's time runs out.
+            gameSession.winningText = $"You helped the ship reach its destination {gameManager.localScore} times!";
             gameManager.Win();
         }
     }
@@ -94,6 +101,16 @@ public class ShipController : MonoBehaviour
     {
         if (area.name == "Area")
         {
+            gameSession.losingText = "The ship flew away and is now lost in space forever...";
+            gameManager.Lose();
+        }
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "Planet")
+        {
+            gameSession.losingText = "The ship crashed into a planet...";
             gameManager.Lose();
         }
     }

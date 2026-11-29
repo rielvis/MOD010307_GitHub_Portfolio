@@ -4023,6 +4023,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipController
   gameManager: {fileID: 503752122}
+  gameSession: {fileID: 572518370}
   rb: {fileID: 0}
   nose: {fileID: 451545567}
   back: {fileID: 1911597719}
