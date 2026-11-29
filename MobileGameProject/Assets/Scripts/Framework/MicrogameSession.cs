@@ -122,7 +122,7 @@ namespace MicrogameCourse.Framework
 
             resultPanel.SetActive(false);
             
-            game.IsRunning = true;
+            game.Begin(this);
         }
 
         public virtual void Update()
