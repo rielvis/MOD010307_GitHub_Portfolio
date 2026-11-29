@@ -15,13 +15,16 @@ public class ColumnController : MonoBehaviour, IPointerDownHandler, IPointerUpHa
     [Header("Slots")]
     public GameObject slot;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         isDragging = false;
         cam = Camera.main;
         gameManager = GameObject.Find("GameManager").GetComponent<MG4GameManager>();
+    }
 
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
         // Gets the integer data value for the column based on its name
         for (int i = 1; i < 6; i++)
         {
