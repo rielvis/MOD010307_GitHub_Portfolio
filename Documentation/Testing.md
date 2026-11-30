@@ -69,41 +69,44 @@ If generative AI was used to suggest tests, interpret errors or support debuggin
 **Relevant evidence:**
 - ...
 
-## Fault #: "..."
+## Fault 1: "Timer resets on pause"
 | | |
 |-|-|
-|GitHub Issue| #... |
-|Game/System| ... |
-|Found Via| ... |
-|Date| ... |
+|GitHub Issue| [#28](https://github.com/rielvis/MOD010307_GitHub_Portfolio/issues/28) |
+|Game/System| All games; framework |
+|Found Via| Solo developer testing |
+|Date| 30/11/2026 |
 
 ### Reproduce
 Steps:
-1. ...
-2. ...
+1. Open any Microgame
+2. Press start to initiate the game
+3. Pay attention to what count the timer is at
+4. Pause the game
+5. Resume the game
+6. Notice a larger value for the timer
 
 | | |
 |-|-|
-|Platform| ... |
-|Expected Behaviour| ... |
-|Actual Behaviour| ... |
-|Frequency| .../5 runs; ...% |
+|Platform| Unity Editor, Mobile (Android) |
+|Expected Behaviour| When you resume the game, the timer should be at the value it was last at. |
+|Actual Behaviour| When you resume the game, the timer resets to the default value of 20f(s). |
+|Frequency| 5/5 runs; 100% |
 
 ### Diagnose
 | | |
 |-|-|
-|Hypothesis| I think ... because ... |
-|Technique| ... |
-|Observation| ... |
-|Cause| ... |
+|Hypothesis| I think the timer resets because when you resume the game, it calls `ResumeGame()` in MicrogameSession.cs which ends by calling the MicrogameBehaviour.cs `Begin()` function, which sets the timer to 20f. |
+|Technique| Check in the `ResumeGame()` function for a call to `Begin()`, remove it and instead put `game.IsRunning = true`. |
+|Observation| Upon implementation, the fault disappears. |
+|Cause| The `ResumeGame()` function was including scripts that should only happen at the start of the game, not during. |
 
 ### Fix
 | | |
 |-|-|
-|Change| (link to the commit or pull request) |
+|Change| #a3ed15067aa19979c83f84c6d5a9d9857fde5143 |
 
 ### Validate
 | | |
 |-|-|
-|Frequency| .../5; ...%|
-|Regression Check| (link to the regression table and the date it was run) |
+|Frequency| 0/5; 0%|
