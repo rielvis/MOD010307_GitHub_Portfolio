@@ -111,7 +111,7 @@ namespace MicrogameCourse.Microgames
             }
         }
 
-        private void SwipeInputHandler()
+        private void SwipeInputHandler() /// FIXXINGGGG
         {
             if (swipeTimer > 0)
             {
@@ -124,13 +124,14 @@ namespace MicrogameCourse.Microgames
                 endPos = new Vector2(0 ,0);
                 swipeTimer = 0.2f;
             }
-            else if (swipeTimer <= 0)
+            else if (swipeTimer <= 0 && endPos == new Vector2(0, 0)) /// IN-PROGRESS FOR ISSUE #29
             {
                 endPos = Pointer.current.position.ReadValue();
                 swipeDirection = (endPos - startPos).normalized;
                     Debug.Log(swipeDirection);
             }
-            else
+            
+            if (swipeTimer <= 0 && !Pointer.current.press.wasPressedThisFrame)
             {
                 swipeDirection = new Vector2(0, 0);
             }
