@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SocialPlatforms;
 
 namespace MicrogameCourse.Microgames
 {
@@ -122,19 +121,14 @@ namespace MicrogameCourse.Microgames
             if (Pointer.current.press.wasPressedThisFrame)
             {
                 startPos = Pointer.current.position.ReadValue();
-                swipeTimer = 1;
-                //Debug.Log(startPos);
+                endPos = new Vector2(0 ,0);
+                swipeTimer = 0.2f;
             }
-            else if (Pointer.current.press.wasReleasedThisFrame)
+            else if (swipeTimer <= 0)
             {
                 endPos = Pointer.current.position.ReadValue();
-
-                if (swipeTimer > 0.5 && swipeTimer < 0.9)
-                {
-                    swipeDirection = (endPos - startPos).normalized;
+                swipeDirection = (endPos - startPos).normalized;
                     Debug.Log(swipeDirection);
-                }
-                
             }
             else
             {
