@@ -59,6 +59,8 @@ public class ShipController : MonoBehaviour
 
     public void LaunchShip()
     {
+        if (hasLaunched) return;
+
         rb.linearVelocity = launchVector * launchSpeed;
         trajectoryLine.SetActive(false);
         hasLaunched = true;
