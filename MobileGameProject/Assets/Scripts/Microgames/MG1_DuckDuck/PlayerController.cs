@@ -52,9 +52,9 @@ namespace MicrogameCourse.Microgames
 
         void Update()
         {
-            SetPlayerSpeed();
             SwipeInputHandler();
             DartPlayer();
+            SetPlayerSpeed();
         }
 
         private void RandomisePlayerVelocity()
@@ -77,7 +77,6 @@ namespace MicrogameCourse.Microgames
 
             if (dartUp.WasPressedThisFrame() || swipeDirection.y > 0.50)
             {
-
                 if (pRigidbody.linearVelocityY < 0) pLinearVelocityY = +playerDartForce;
                 else if (pRigidbody.linearVelocityY <= +maximumPlayerSpeed)
                 {
@@ -111,7 +110,7 @@ namespace MicrogameCourse.Microgames
             }
         }
 
-        private void SwipeInputHandler() /// FIXXINGGGG
+        private void SwipeInputHandler()
         {
             if (swipeTimer > 0)
             {
@@ -121,17 +120,16 @@ namespace MicrogameCourse.Microgames
             if (Pointer.current.press.wasPressedThisFrame)
             {
                 startPos = Pointer.current.position.ReadValue();
-                endPos = new Vector2(0 ,0);
-                swipeTimer = 0.2f;
+                endPos = new Vector2(0, 0);
+                swipeTimer = 0.025f;
             }
-            else if (swipeTimer <= 0 && endPos == new Vector2(0, 0)) /// IN-PROGRESS FOR ISSUE #29
+            else if (swipeTimer <= 0 && endPos == new Vector2(0, 0))
             {
                 endPos = Pointer.current.position.ReadValue();
                 swipeDirection = (endPos - startPos).normalized;
                     Debug.Log(swipeDirection);
             }
-            
-            if (swipeTimer <= 0 && !Pointer.current.press.wasPressedThisFrame)
+            else if (swipeTimer <= 0 && !Pointer.current.press.wasPressedThisFrame)
             {
                 swipeDirection = new Vector2(0, 0);
             }
