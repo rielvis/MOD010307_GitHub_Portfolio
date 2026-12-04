@@ -70,18 +70,7 @@ namespace MicrogameCourse.Microgames
 
         private void ChangeColor()
         {
-            if (shotTimer > (shotTime * (2 / 3)))
-            {
-                sr.color = new Color(255, 255, 0, 127);
-            }
-            else if (shotTimer > (shotTime * (1 / 3)))
-            {
-                sr.color = new Color(255, 127, 0, 127);
-            }
-            else if (shotTimer < (shotTime * (1 / 3)))
-            {
-                sr.color = new Color(255, 0, 0, 127);
-            }
+            sr.color = new Color(1f, 1f * (shotTimer/shotTime), 0f, 0.5f);
         }
 
         private void Shoot()
