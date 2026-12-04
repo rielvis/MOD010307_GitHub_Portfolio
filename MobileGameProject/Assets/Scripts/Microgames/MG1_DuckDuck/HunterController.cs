@@ -7,10 +7,13 @@ using UnityEngine;
 
 namespace MicrogameCourse.Microgames
 {
-        public class HunterController : MonoBehaviour
+    public class HunterController : MonoBehaviour
     {
         [Header("Player Variables")]
         private bool isPlayerSeen = false;
+
+        [Header("Hunter Variables")]
+        [SerializeField] private SpriteRenderer sr;
 
         [Header("Timer")]
         [SerializeField, Min(3)] private float shotTime;
@@ -25,6 +28,7 @@ namespace MicrogameCourse.Microgames
         void Start()
         {
             gameManager = GameObject.Find("GameManager").GetComponent<MG1GameManager>();
+            sr = GetComponent<SpriteRenderer>();
 
             // Begin a countdown to the "shot".
             shotTime = gameManager.hunterShotTime;
@@ -37,6 +41,7 @@ namespace MicrogameCourse.Microgames
         void Update()
         {
             RunTimer();
+            ChangeColor();
         }
 
         private void SetRandomSize(float minSize, float maxSize)
@@ -60,6 +65,22 @@ namespace MicrogameCourse.Microgames
             else if (shotTimer <= 0)
             {
                 Shoot();
+            }
+        }
+
+        private void ChangeColor()
+        {
+            if (shotTimer > (shotTime * (2 / 3)))
+            {
+                sr.color = new Color(255, 255, 0, 127);
+            }
+            else if (shotTimer > (shotTime * (1 / 3)))
+            {
+                sr.color = new Color(255, 127, 0, 127);
+            }
+            else if (shotTimer < (shotTime * (1 / 3)))
+            {
+                sr.color = new Color(255, 0, 0, 127);
             }
         }
 
