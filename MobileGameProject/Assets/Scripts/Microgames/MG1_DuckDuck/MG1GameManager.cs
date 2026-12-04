@@ -1,8 +1,5 @@
-using System.Threading;
 using MicrogameCourse.Framework;
 using UnityEngine;
-using UnityEngine.SocialPlatforms.Impl;
-using UnityEngine.UI;
 
 namespace MicrogameCourse.Microgames
 {
@@ -45,7 +42,7 @@ namespace MicrogameCourse.Microgames
 
         public static float TickDown(float timer, float deltaTime)
         {
-            return timer -= deltaTime;
+            return Mathf.Max(0f, timer -= deltaTime);
         }
 
         private void HunterSpawnCycle()
