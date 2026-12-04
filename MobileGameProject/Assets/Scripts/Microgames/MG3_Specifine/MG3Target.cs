@@ -24,6 +24,7 @@ public class MG3Target : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 
     private SpriteRenderer sr;
     private Color targetColor;
+    private BoxCollider2D bc;
 
     [SerializeField] private float lifeDuration;
     private float targetLifeTimer;
@@ -34,6 +35,7 @@ public class MG3Target : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         gameManager = GameObject.Find("GameManager").GetComponent<MG3GameManager>();
         sr = GetComponent<SpriteRenderer>();
         targetColor = sr.color;
+        bc = GetComponent<BoxCollider2D>();
         SetTargetAttributes();
         targetLifeTimer = lifeDuration;
 
@@ -113,33 +115,19 @@ public class MG3Target : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 
     private void RunLife()
     {
-        // If the targets spawn at random locations and fade away in place
-            // if (targetLifeTimer > 0)
-            // {
-            //     targetLifeTimer -= Time.deltaTime;
-            //     //Debug.Log(targetLifeTimer);   
-            // }
-            
-            // if (targetLifeTimer < (lifeDuration / 2))
-            // {
-            //     targetColor.a = 0.1f;
-            //     sr.color = targetColor;
-            // }
-            
-            // if (targetLifeTimer <= 0f)
-            // {
-            //     Debug.Log("Target gone!");
-            //     Destroy(gameObject, 0f);
-            // }
-        
+        bc.size = new Vector2(2f, 1f);
+
         // If the targets spawn off screen and move across the screen, destroying once they exit the screen
         if (spawnType == SpawnType.Left)
         {
             transform.position = new Vector3(transform.position.x + (targetMoveSpeed * Time.deltaTime), transform.position.y, transform.position.z);
+            bc.offset = new Vector2(-0.5f, 0);
+            
         }
         else if (spawnType == SpawnType.Right)
         {
             transform.position = new Vector3(transform.position.x + (-targetMoveSpeed * Time.deltaTime), transform.position.y, transform.position.z);
+            bc.offset = new Vector2(0.5f, 0);
         }
 
         if (transform.position.x >= 5 || transform.position.x <= -5)
