@@ -1,3 +1,4 @@
+using System.Threading;
 using MicrogameCourse.Framework;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
@@ -26,7 +27,7 @@ namespace MicrogameCourse.Microgames
         {
             if (!IsRunning) return;
 
-            timer -= Time.deltaTime;
+            timer = TickDown(timer, Time.deltaTime);
             Session.leftPanelTextObject.text = $"TIMER: {timer:0.00}";
             Session.rightPanelTextObject.text = $"SCORE: {localScore}";
 
@@ -40,6 +41,11 @@ namespace MicrogameCourse.Microgames
             {
                 Lose();
             }
+        }
+
+        public static float TickDown(float timer, float deltaTime)
+        {
+            return timer -= deltaTime;
         }
 
         private void HunterSpawnCycle()
