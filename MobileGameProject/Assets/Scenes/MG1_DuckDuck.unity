@@ -135,7 +135,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &55231076
 Transform:
   m_ObjectHideFlags: 0
@@ -1777,7 +1777,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.750445, y: 0.91986704}
   m_AnchorMax: {x: 0.91400003, y: 0.9620001}
-  m_AnchoredPosition: {x: 0.83218384, y: 0}
+  m_AnchoredPosition: {x: 0.8321533, y: 0}
   m_SizeDelta: {x: 0.16357422, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &725910185
@@ -2485,7 +2485,6 @@ MonoBehaviour:
   IsRunning: 0
   timer: 0
   localScore: 0
-  globalScore: 0
   isPlayerHit: 0
   hunterPrefab: {fileID: 3755713017392008553, guid: b366a83db65b20647a5a04a2687fd96c, type: 3}
   hunterSpawnDelay: 1.5

@@ -6,6 +6,7 @@ namespace MicrogameCourse.Framework
 {
     public class MicrogameSession : MonoBehaviour
     {
+        private Camera cam;
         private enum Phase {Ready, Playing, Paused, Result}
             [SerializeField] private Phase currentPhase;
         
@@ -46,6 +47,9 @@ namespace MicrogameCourse.Framework
 
         public virtual void Awake()
         {
+            cam = Camera.main;
+            SetCameraSize();
+
             currentPhase = Phase.Ready;
             gameTitlePanel.GetComponent<Image>().color = secondaryGameColor;
             gameTitleTextObject.text = gameTitleText;
@@ -70,6 +74,25 @@ namespace MicrogameCourse.Framework
             resultPanel.GetComponent<Image>().color = secondaryGameColor;
             innerResultPanel.GetComponent<Image>().color = secondaryGameColor;
             resultPanel.SetActive(false);
+        }
+
+        public virtual void SetCameraSize()
+        {
+            Resolution actualResolution = Screen.currentResolution;
+            int actualScreenWidth = actualResolution.width;
+            int actualScreenHeight = actualResolution.height;
+            int actualScreenArea = actualScreenWidth * actualScreenHeight;
+
+            int referenceScreenWidth = 1080;
+            int referenceScreenHeight = 1920;
+            int referenceScreenArea = referenceScreenWidth * referenceScreenHeight; // 2,073,600
+            float referenceCamSize = 5;
+
+            // screen:camera size ratio is 2,073,600:5
+                // ...414,720:1
+            
+            cam.orthographicSize = (referenceCamSize / referenceScreenArea) * actualScreenArea;
+
         }
 
         public virtual void StartGame()
