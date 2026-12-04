@@ -153,7 +153,7 @@ namespace MicrogameCourse.Microgames
             }
         }
 
-        public void CheckColumnOrder()
+        public void CheckColumnOrder(bool scoreIfInOrder)
         {
             for (int i = 0; i < 5; i++)
             {
@@ -171,9 +171,30 @@ namespace MicrogameCourse.Microgames
                 }
             }
 
-            if (columnsInOrder == true)
+            if (columnsInOrder == true && scoreIfInOrder)
             {
                 Score();
+            }
+            else if (columnsInOrder == true && !scoreIfInOrder)
+            {
+                for (int i = 0; i < 5; i++) // Set all slot and column references to null
+                {
+                    slots[i].GetComponent<SlotController>().column = null;
+                    columns[i].GetComponent<ColumnController>().slot = null;
+                }
+
+                Shuffle(dataValues);
+
+                for (int i = 0; i < 5; i++) // For each slot...
+                {
+                    int j = dataValues[i];
+
+                    slots[i].GetComponent<SlotController>().column = columns[j].gameObject;
+                    columns[j].GetComponent<ColumnController>().slot = slots[i].gameObject;
+                }
+
+                columnsInOrder = false;
+                emptySlot = null;
             }
         }
 
@@ -202,6 +223,8 @@ namespace MicrogameCourse.Microgames
                 slots[i].GetComponent<SlotController>().column = columns[j].gameObject;
                 columns[j].GetComponent<ColumnController>().slot = slots[i].gameObject;
             }
+
+            CheckColumnOrder(false);
 
             columnsInOrder = false;
             emptySlot = null;

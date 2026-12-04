@@ -59,7 +59,7 @@ public class ColumnController : MonoBehaviour, IPointerDownHandler, IPointerUpHa
     public void OnPointerUp(PointerEventData data)
     {
         isDragging = false;
-        gameManager.CheckColumnOrder();
+        gameManager.CheckColumnOrder(true);
     }
 
     private void ChangePosition()
