@@ -4,17 +4,13 @@ This document records representative evidence of testing and debugging across th
 
 *No AI assistance was used in testing.*
 
-Testing should focus on meaningful risks, behaviours and edge cases rather than producing a large generic checklist.
-
-## Testing Overview
+## Edge-Case Testing by Developer
 
 | Microgame / System | Test Focus | Technique Used | Result |
 |---|---|---|---|
-| Framework | | | |
-| MG1: DuckDuck | | | |
-| MG2: Rubitals | | | |
-| MG3: Specifine | | | |
-| MG4: U-Sort | | | |
+| MG1: DuckDuck | Player is caught in two hunters at once and gets shot. | | |
+| MG2: Rubitals | Reaches destination planet and timer runs out at the same time. | | |
+| MG3: Specifine | Player taps on an area where two targets overlap. | | |
 
 ## Fault 1: "Timer resets on pause"
 | | |
