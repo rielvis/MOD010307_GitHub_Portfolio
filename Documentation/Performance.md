@@ -1,26 +1,25 @@
 # Performance Investigation and Optimisation
 
 ## Target
-**Microgame or framework component investigated:**  
-**Target platform / emulator / device:**  
-**Engine profiling or measurement tool used:**  
+| | |
+|-|-|
+|**Microgame investigated:**| MG3: Specifine |
+|**Target platform / emulator / device:**| Unity Editor |
+|**Engine profiling or measurement tool used:**| Unity Profiler |
 
 ## Initial Observation
-Describe the performance issue, constraint or optimisation opportunity you investigated.
-
-Avoid assuming something is slow simply because it looks inefficient. Use measured evidence.
+Specifine instantiates multiple targets on the screen at once. Investigation and optimisation will analyse how the game handles different amounts of these targets spawning.
 
 ## Baseline Measurement
 
-| Measure | Before |
+*After three measurements...*
+
+| Measure | P0 |
 |---|---:|
-| Frame time | |
-| CPU | |
-| GPU | |
-| Memory | |
-| Allocations | |
-| Draw calls | |
-| Other | |
+| Frame (ms) | |
+| Game (ms) | |
+| Scripts (ms) | |
+| Garbage (KB per frame) | |
 
 Supporting evidence: `Evidence/Performance/...`
 
@@ -29,18 +28,18 @@ Explain what the profiler or measurement suggested.
 
 Where relevant, relate the problem to code structure, repeated work, data handling, allocations, rendering, physics, searching or sorting, algorithmic efficiency or Big O notation.
 
-## Change Implemented
-Explain what you changed and why.
-
-**Relevant commit / pull request:**
-- 
+## Changes
+Explain what you plan to change and why.
 
 ## Results
 
-| Measure | Before | After | Difference |
-|---|---:|---:|---:|
-| | | | |
-| | | | |
+| Row | Change | Frame (ms) | Game (ms) | Scripts (ms) | Garbage (KB per frame) |
+|---|---:|---:|---:|---:|---:|
+|P0| Baseline | | | | |
+|P1| | | | | |
+|P2| | | | | |
+|P3| | | | | |
+|P4| | | | | |
 
 Supporting evidence: `Evidence/Performance/...`
 
