@@ -28,10 +28,15 @@ namespace MicrogameCourse.Microgames
             Session.leftPanelTextObject.text = $"TIMER: {timer:0.00}";
             Session.rightPanelTextObject.text = $"SCORE: {localScore}";
             
-            if (timer <= 0 && !playerHasLost)
+            if (timer <= 0 && localScore > 0)
             {
                 Session.winningText = $"The ship stayed on course!\n\nYou helped the ship reach its destination {localScore} times!";
                 Win();
+            }
+            else if (timer <= 0 && localScore <= 0)
+            {
+                Session.losingText = $"So you really just sat there and didn't play...\n\nYou did not help the ship at all.";
+                Lose();
             }
         }
 

@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SocialPlatforms;
 
 namespace MicrogameCourse.Microgames
 {
@@ -53,9 +52,9 @@ namespace MicrogameCourse.Microgames
 
         void Update()
         {
-            SetPlayerSpeed();
             SwipeInputHandler();
             DartPlayer();
+            SetPlayerSpeed();
         }
 
         private void RandomisePlayerVelocity()
@@ -78,7 +77,6 @@ namespace MicrogameCourse.Microgames
 
             if (dartUp.WasPressedThisFrame() || swipeDirection.y > 0.50)
             {
-
                 if (pRigidbody.linearVelocityY < 0) pLinearVelocityY = +playerDartForce;
                 else if (pRigidbody.linearVelocityY <= +maximumPlayerSpeed)
                 {
@@ -122,21 +120,16 @@ namespace MicrogameCourse.Microgames
             if (Pointer.current.press.wasPressedThisFrame)
             {
                 startPos = Pointer.current.position.ReadValue();
-                swipeTimer = 1;
-                //Debug.Log(startPos);
+                endPos = new Vector2(0, 0);
+                swipeTimer = 0.025f;
             }
-            else if (Pointer.current.press.wasReleasedThisFrame)
+            else if (swipeTimer <= 0 && endPos == new Vector2(0, 0))
             {
                 endPos = Pointer.current.position.ReadValue();
-
-                if (swipeTimer > 0.5 && swipeTimer < 0.9)
-                {
-                    swipeDirection = (endPos - startPos).normalized;
+                swipeDirection = (endPos - startPos).normalized;
                     Debug.Log(swipeDirection);
-                }
-                
             }
-            else
+            else if (swipeTimer <= 0 && !Pointer.current.press.wasPressedThisFrame)
             {
                 swipeDirection = new Vector2(0, 0);
             }

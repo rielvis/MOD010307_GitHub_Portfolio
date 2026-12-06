@@ -59,6 +59,8 @@ public class ShipController : MonoBehaviour
 
     public void LaunchShip()
     {
+        if (hasLaunched) return;
+
         rb.linearVelocity = launchVector * launchSpeed;
         trajectoryLine.SetActive(false);
         hasLaunched = true;
@@ -105,7 +107,7 @@ public class ShipController : MonoBehaviour
 
     void OnTriggerExit2D(Collider2D area)
     {
-        if (area.name == "Area")
+        if (area.name == "Area" && rb.linearVelocity != new Vector2(0, 0))
         {
             gameManager.playerHasLost = true;
             gameSession.losingText = $"The ship flew away and is now lost in space forever...\n\nYou helped the ship successfully {gameManager.localScore} times.";
