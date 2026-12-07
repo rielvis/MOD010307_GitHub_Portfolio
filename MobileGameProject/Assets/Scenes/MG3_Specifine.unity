@@ -173,7 +173,7 @@ MonoBehaviour:
   targetSpawnTimer: 0
   playerStateChangeTimer: 0
   targetPoolLocation: {x: 0, y: 0, z: 0}
-  maxNumberOfTargets: 6
+  maxNumberOfTargets: 10
   targets: []
   nextTargetToSpawn: 0
   playerState: 0
@@ -292,7 +292,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.16537936, y: 0.16636549}
   m_AnchorMax: {x: 0.8348345, y: 0.30827412}
-  m_AnchoredPosition: {x: 0.000091552734, y: -1.7625122}
+  m_AnchoredPosition: {x: 0.00012207031, y: -1.7625732}
   m_SizeDelta: {x: -2, y: -5.8580933}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &116667835
@@ -615,7 +615,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.16537936, y: 0.35523587}
   m_AnchorMax: {x: 0.8348345, y: 0.5}
-  m_AnchoredPosition: {x: 0.23153687, y: -0.33795166}
+  m_AnchoredPosition: {x: 0.23156738, y: -0.33795166}
   m_SizeDelta: {x: -2, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &403127469
@@ -1039,7 +1039,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.16537936, y: 0.16636549}
   m_AnchorMax: {x: 0.8348345, y: 0.30827412}
-  m_AnchoredPosition: {x: -0.000030517578, y: -1.7625122}
+  m_AnchoredPosition: {x: 0, y: -1.7625732}
   m_SizeDelta: {x: -2, y: -5.8580933}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &667327493
@@ -1818,7 +1818,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.750445, y: 0.91986704}
   m_AnchorMax: {x: 0.91400003, y: 0.9620001}
-  m_AnchoredPosition: {x: 0.83218384, y: 0}
+  m_AnchoredPosition: {x: 0.83221436, y: 0}
   m_SizeDelta: {x: 0.16357422, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1273522859
@@ -2028,7 +2028,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.091000006, y: 0.57000005}
   m_AnchorMax: {x: 0.90900004, y: 0.9258236}
-  m_AnchoredPosition: {x: 0, y: 1.2267151}
+  m_AnchoredPosition: {x: 0, y: 1.2266846}
   m_SizeDelta: {x: 0, y: -3.5464935}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1531497281
@@ -2732,7 +2732,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.16537936, y: 0.35523587}
   m_AnchorMax: {x: 0.8348345, y: 0.5}
-  m_AnchoredPosition: {x: 0.2315979, y: -0.3380432}
+  m_AnchoredPosition: {x: 0.23156738, y: -0.3380432}
   m_SizeDelta: {x: -2, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1974696705
@@ -3267,7 +3267,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.11151123, y: 0}
+  m_AnchoredPosition: {x: -0.111572266, y: 0}
   m_SizeDelta: {x: -69.2972, y: -100.2979}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2100885274
