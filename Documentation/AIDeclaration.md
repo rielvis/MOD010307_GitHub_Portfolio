@@ -12,6 +12,7 @@
 
 **Special Use Cases**
 - Resolve git merge conflicts due to poor branch etiquette earlier in development
+- Performance suggestions for optimisation based on independently captured readings
 
 ## AI Use Record
 ### MG1: DuckDuck
@@ -306,9 +307,14 @@
 #### Q: In Unity C#, I want to assign a new colour to a SpriteRenderer. I want to keep it's current colour and only change the alpha channel. How do I assign the colour it already is?
 - *Was told to reference the alpha channel directly by putting the component in a variable. I had already tried this and it did not behave as intended, so debugging continued without AI assistance here.*
 
-## MG4: U-Sort
-# AI Use Record (MG4: U-SORT)
+#### Q: I have the following performance (section from [Performance.md]() included) readings and analysis of a game in Unity where targets fly across the screen and you need to tap them. The measurements show an increase in the spawn rate (decrease in the delay) of those targets. Please suggest some improvements I could make to the target behaviour (or other suspected behaviour) to make a worthwhile improvement. Do not generate code.
+- Suggested the following improvements:
+  - Object pooling to reduce overhead of instantiation and destruction of targets.
+  - Review target movement for unnecessary per-frame code.
+  - Review off-screen detection for inefficient methods like frequent camera calculations, repeated screen-space conversions, and complex visibility checks.
+  - Limit the maximum active target count to avoid overload even with object pooling.
 
+## MG4: U-Sort
 #### Q: I have the following code in a script. [```enum Slot {s1, s2, s3, s4, s5}Slot slotPlace;slotPlace = SetSlotPosition(Slot.s5);private Slot SetSlotPosition(Slot slot){    slotPlace = slot;}```] But I am getting an error stating that not all code paths return a value, error is at the 'private Slot SetslotPosition(Slot slot)'. Please explain how I can resolve this error. Do not generate code.
 - *Explained how not all code paths return a value. Suggested not expecting to return anything. Code was later refactored to make this snippet redundant.*
 

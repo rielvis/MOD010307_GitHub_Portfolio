@@ -16,6 +16,12 @@ namespace MicrogameCourse.Microgames
         [SerializeField] private float maxPlayerStateChangeTimerDuration;
         [SerializeField] private float targetSpawnTimer;
         [SerializeField] public float playerStateChangeTimer;
+
+        [Header("Object Pooling Variables")]
+        [SerializeField] public Vector3 targetPoolLocation;
+        [SerializeField] public int maxNumberOfTargets;
+        [SerializeField] public GameObject[] targets;
+        [SerializeField] private int nextTargetToSpawn;
         
 
         public enum TypeState
@@ -28,8 +34,21 @@ namespace MicrogameCourse.Microgames
 
         void Start()
         {
+            targetPoolLocation = new Vector3(20, 20, 0);
+            targets = new GameObject[maxNumberOfTargets];
+            nextTargetToSpawn = 0;
             targetSpawnTimer = maxSpawnTimerDuration / 2;
             playerStateChangeTimer = maxPlayerStateChangeTimerDuration;
+
+            SpawnTargetsIntoPool();
+        }
+
+        private void SpawnTargetsIntoPool()
+        {
+            for (int i = 0; i < maxNumberOfTargets; i++)
+            {
+                targets[i] = Instantiate(targetPrefab, targetPoolLocation, Quaternion.identity);
+            }
         }
 
         public override void Begin(MicrogameSession session)
@@ -46,8 +65,8 @@ namespace MicrogameCourse.Microgames
 
             timer -= Time.deltaTime;
             
-            TargetSpawnCycle(1);
             CyclePlayerState();
+            TargetSpawnCycle();
             Session.leftPanelTextObject.text = $"TIME: {timer:0.00}";
 
             if (timer <= 0)
@@ -97,7 +116,7 @@ namespace MicrogameCourse.Microgames
             else { cam.backgroundColor = new Color(0, 0, 0, 255); }
         }
 
-        private void TargetSpawnCycle(int amount)
+        private void TargetSpawnCycle()
         {
             if (targetSpawnTimer > 0)
             {
@@ -105,11 +124,20 @@ namespace MicrogameCourse.Microgames
             }
             else if (targetSpawnTimer <= 0)
             {
-                for (int i = 1; i <= amount; i++)
+                // Spawn the next target in the array
+                targets[nextTargetToSpawn].SetActive(true);
+                targets[nextTargetToSpawn].GetComponent<MG3Target>().Respawn();
+
+                if (nextTargetToSpawn == maxNumberOfTargets - 1)
                 {
-                    SpawnTarget();
+                    nextTargetToSpawn = 0;
                 }
-                targetSpawnTimer = maxSpawnTimerDuration - UnityEngine.Random.Range(0f, maxSpawnTimerDuration);
+                else
+                {
+                    nextTargetToSpawn += 1;
+                }
+
+                targetSpawnTimer = maxSpawnTimerDuration - UnityEngine.Random.Range(maxSpawnTimerDuration/2, maxSpawnTimerDuration);
             }
         }
 
@@ -117,12 +145,6 @@ namespace MicrogameCourse.Microgames
         {
             playerState = type;
             SetBackgroundColor();
-        }
-
-        private void SpawnTarget()
-        {
-            //Instantiate(targetPrefab, new Vector3(UnityEngine.Random.Range(-2f, 2f), UnityEngine.Random.Range(-4f, 3f), 0), Quaternion.identity);
-            Instantiate(targetPrefab, new Vector3(0, 0, 0), Quaternion.identity);
         }
 
         public void UpdateScore(bool hitCorrectTarget)
