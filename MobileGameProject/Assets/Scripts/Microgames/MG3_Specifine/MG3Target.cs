@@ -36,15 +36,22 @@ public class MG3Target : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         sr = GetComponent<SpriteRenderer>();
         targetColor = sr.color;
         bc = GetComponent<BoxCollider2D>();
-        SetTargetAttributes();
-        targetLifeTimer = lifeDuration;
+        bc.size = new Vector2(2f, 1f);
+        Respawn();
 
         GraphicsSettings.useScriptableRenderPipelineBatching = false; // This makes alpha channel changes show during runtime (f u Unity)
+    }
+
+    private void Respawn()
+    {
+        SetTargetAttributes();
+        targetLifeTimer = lifeDuration;
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (!gameManager.IsRunning) return;
         RunLife();
     }
 
@@ -54,13 +61,13 @@ public class MG3Target : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 
         if (targetType == TargetType.Red && gameManager.playerState == MG3GameManager.TypeState.Red)
         {
-            Destroy(gameObject);
+            Respawn();
             Debug.Log("Target destroyed!");
             gameManager.UpdateScore(true);
         }
         else if (targetType == TargetType.Green && gameManager.playerState == MG3GameManager.TypeState.Green)
         {
-            Destroy(gameObject);
+            Respawn();
             Debug.Log("Target destroyed!");
             gameManager.UpdateScore(true);
         }
@@ -78,6 +85,8 @@ public class MG3Target : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 
     private void SetTargetAttributes()
     {
+        targetMoveSpeed = Random.Range(2, 6);
+        
         // Two possible states for target type, tenery statement to randomly pick a state upon instantiation
         targetType = UnityEngine.Random.Range(0, 2) == 0 ? TargetType.Red : TargetType.Green;
 
@@ -102,10 +111,12 @@ public class MG3Target : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         if (spawnType == SpawnType.Left)
         {
             transform.position = new Vector3(-4f, UnityEngine.Random.Range(-4f, 3f), 0);
+            bc.offset = new Vector2(-0.5f, 0);
         }
         else if (spawnType == SpawnType.Right)
         {
             transform.position = new Vector3(4f, UnityEngine.Random.Range(-4f, 3f), 0);
+            bc.offset = new Vector2(0.5f, 0);
         }
         else
         {
@@ -115,33 +126,19 @@ public class MG3Target : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 
     private void RunLife()
     {
-        bc.size = new Vector2(2f, 1f);
-
         // If the targets spawn off screen and move across the screen, destroying once they exit the screen
         if (spawnType == SpawnType.Left)
         {
             transform.position = new Vector3(transform.position.x + (targetMoveSpeed * Time.deltaTime), transform.position.y, transform.position.z);
-            bc.offset = new Vector2(-0.5f, 0);
-            
         }
         else if (spawnType == SpawnType.Right)
         {
             transform.position = new Vector3(transform.position.x + (-targetMoveSpeed * Time.deltaTime), transform.position.y, transform.position.z);
-            bc.offset = new Vector2(0.5f, 0);
         }
 
         if (transform.position.x >= 5 || transform.position.x <= -5)
         {
-            Destroy(gameObject);
-        }
-    }
-
-    private void OnTriggerExit2D(Collider2D area)
-    {
-        if (area.name == "Area")
-        {
-            // Destroy(gameObject); // not working?? object does not destroy when leaving the area
-            return;
+            Respawn();
         }
     }
 }

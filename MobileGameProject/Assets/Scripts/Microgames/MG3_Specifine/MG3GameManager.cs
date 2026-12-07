@@ -16,6 +16,10 @@ namespace MicrogameCourse.Microgames
         [SerializeField] private float maxPlayerStateChangeTimerDuration;
         [SerializeField] private float targetSpawnTimer;
         [SerializeField] public float playerStateChangeTimer;
+
+        [Header("Object Pooling Variables")]
+        [SerializeField] public Vector3 targetPoolLocation;
+        [SerializeField] public int maxNumberOfTargets;
         
 
         public enum TypeState
@@ -28,8 +32,19 @@ namespace MicrogameCourse.Microgames
 
         void Start()
         {
+            targetPoolLocation = new Vector3(20, 20, 0);
             targetSpawnTimer = maxSpawnTimerDuration / 2;
             playerStateChangeTimer = maxPlayerStateChangeTimerDuration;
+
+            SpawnTargetsIntoPool();
+        }
+
+        private void SpawnTargetsIntoPool()
+        {
+            for (int i = 0; i < maxNumberOfTargets; i++)
+            {
+                Instantiate(targetPrefab, targetPoolLocation, Quaternion.identity);
+            }
         }
 
         public override void Begin(MicrogameSession session)
@@ -46,7 +61,6 @@ namespace MicrogameCourse.Microgames
 
             timer -= Time.deltaTime;
             
-            TargetSpawnCycle(1);
             CyclePlayerState();
             Session.leftPanelTextObject.text = $"TIME: {timer:0.00}";
 
@@ -97,32 +111,27 @@ namespace MicrogameCourse.Microgames
             else { cam.backgroundColor = new Color(0, 0, 0, 255); }
         }
 
-        private void TargetSpawnCycle(int amount)
-        {
-            if (targetSpawnTimer > 0)
-            {
-                targetSpawnTimer -= Time.deltaTime;
-            }
-            else if (targetSpawnTimer <= 0)
-            {
-                for (int i = 1; i <= amount; i++)
-                {
-                    SpawnTarget();
-                }
-                targetSpawnTimer = maxSpawnTimerDuration - UnityEngine.Random.Range(0f, maxSpawnTimerDuration);
-            }
-        }
+        // private void TargetSpawnCycle(int amount)
+        // {
+        //     if (targetSpawnTimer > 0)
+        //     {
+        //         targetSpawnTimer -= Time.deltaTime;
+        //     }
+        //     else if (targetSpawnTimer <= 0)
+        //     {
+        //         for (int i = 1; i <= amount; i++)
+        //         {
+        //             SpawnTarget();
+        //             // Spawn from pool
+        //         }
+        //         targetSpawnTimer = maxSpawnTimerDuration - UnityEngine.Random.Range(0f, maxSpawnTimerDuration);
+        //     }
+        // }
 
         private void ChangePlayerState(TypeState type)
         {
             playerState = type;
             SetBackgroundColor();
-        }
-
-        private void SpawnTarget()
-        {
-            //Instantiate(targetPrefab, new Vector3(UnityEngine.Random.Range(-2f, 2f), UnityEngine.Random.Range(-4f, 3f), 0), Quaternion.identity);
-            Instantiate(targetPrefab, new Vector3(0, 0, 0), Quaternion.identity);
         }
 
         public void UpdateScore(bool hitCorrectTarget)
