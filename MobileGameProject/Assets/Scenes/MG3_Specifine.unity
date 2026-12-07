@@ -172,6 +172,10 @@ MonoBehaviour:
   maxPlayerStateChangeTimerDuration: 6
   targetSpawnTimer: 0
   playerStateChangeTimer: 0
+  targetPoolLocation: {x: 0, y: 0, z: 0}
+  maxNumberOfTargets: 6
+  targets: []
+  nextTargetToSpawn: 0
   playerState: 0
 --- !u!1 &100997644
 GameObject:

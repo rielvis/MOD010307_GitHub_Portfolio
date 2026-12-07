@@ -21,37 +21,28 @@ public class MG3Target : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     public TargetType targetType;
     private SpawnType spawnType;
     [SerializeField] private float targetMoveSpeed;
+    [SerializeField] private bool isActive;
 
     private SpriteRenderer sr;
-    private Color targetColor;
     private BoxCollider2D bc;
-
-    [SerializeField] private float lifeDuration;
-    private float targetLifeTimer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         gameManager = GameObject.Find("GameManager").GetComponent<MG3GameManager>();
         sr = GetComponent<SpriteRenderer>();
-        targetColor = sr.color;
         bc = GetComponent<BoxCollider2D>();
         bc.size = new Vector2(2f, 1f);
+        isActive = false;
         Respawn();
 
         GraphicsSettings.useScriptableRenderPipelineBatching = false; // This makes alpha channel changes show during runtime (f u Unity)
     }
 
-    private void Respawn()
-    {
-        SetTargetAttributes();
-        targetLifeTimer = lifeDuration;
-    }
-
     // Update is called once per frame
     void Update()
     {
-        if (!gameManager.IsRunning) return;
+        if (!gameManager.IsRunning || !isActive) return;
         RunLife();
     }
 
@@ -61,13 +52,13 @@ public class MG3Target : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 
         if (targetType == TargetType.Red && gameManager.playerState == MG3GameManager.TypeState.Red)
         {
-            Respawn();
+            ReturnToPool();
             Debug.Log("Target destroyed!");
             gameManager.UpdateScore(true);
         }
         else if (targetType == TargetType.Green && gameManager.playerState == MG3GameManager.TypeState.Green)
         {
-            Respawn();
+            ReturnToPool();
             Debug.Log("Target destroyed!");
             gameManager.UpdateScore(true);
         }
@@ -103,8 +94,6 @@ public class MG3Target : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
             sr.color = new Color(255, 255, 255, 255);
         }
 
-        targetColor = sr.color;
-
         // Setting the spawn type, whether it spawns from the left or right of the screen
         spawnType = UnityEngine.Random.Range(0, 2) == 0 ? SpawnType.Left : SpawnType.Right;
 
@@ -138,7 +127,20 @@ public class MG3Target : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 
         if (transform.position.x >= 5 || transform.position.x <= -5)
         {
-            Respawn();
+            ReturnToPool();
         }
     }
+    private void ReturnToPool()
+    {
+        gameObject.SetActive(false);
+        isActive = false;
+    }
+
+    public void Respawn()
+    {
+        isActive = true;
+        SetTargetAttributes();
+    }
+
+    
 }
