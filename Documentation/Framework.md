@@ -15,9 +15,7 @@
 - [X] Starting and ending games
 - [X] Replay behaviour
 - [X] Game pausing
-- [ ] Shared score
 - [X] Common UI
-- [ ] Persistent data
 - [X] Common interfaces or base classes
 
 ## Architecture Diagram
