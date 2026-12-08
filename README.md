@@ -10,9 +10,7 @@
 
 **Programming Language:** C#
 
-**Final Release / Tag:**
-
-**Final Commit:** 
+*See submission release version and commit hash at bottom.*
 
 ---
 
@@ -32,7 +30,7 @@ This repository also contains evidence of:
 - performance profiling and optimisation;
 - responsible use of generative AI where permitted.
 
-The repository history, branches and pull requests form part of the assessment evidence.
+The repository history, branches and pull requests form part of the assessment evidence. Also see [Development-History.md](Documentation\Development-History.md) linking to such.
 
 ---
 
@@ -42,97 +40,85 @@ The repository history, branches and pull requests form part of the assessment e
 
 **Game Title:** DuckDuck
 
-**Location:** [Documentation/Microgames/01-Movement-Control/README.md](Documentation/Microgames/01-Movement-Control/README.md)
+**Location:** [01-Movement-Control/README.md](Documentation/Microgames/01-Movement-Control/README.md)
 
 **Main Technical Focus:**  
 Player movement, navigation or aiming using input, vectors, delta time and game state.
 
 ### Primary student-authored scripts
-
-[GameController.cs](MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/GameController.cs)
+| |
+|-|
+[MG1GameManager.cs](MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/MG1GameManager.cs)
 [HunterController.cs](MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/HunterController.cs)
 [PlayerController.cs](MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/PlayerController.cs)
-
-### Key pull requests
-
-[#8 - MG1: DuckDuck, initial implementation](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/8)
 
 ---
 
 ## 2. Physics and Interaction
 
-**Game title:**  Rubitals
+**Game title:** Rubitals
 
-**Location:** [Microgame documentation](Documentation/Microgames/02-Physics-Interaction/README.md)
+**Location:** [02-Physics-Interaction/README.md](Documentation/Microgames/02-Physics-Interaction/README.md)
 
 **Main technical focus:**  
 Physics-based gameplay using forces, velocity, gravity, collisions, triggers or related systems.
 
 ### Primary student-authored scripts
-
+| |
+|-|
+[MG2GameManager.cs](MobileGameProject/Assets/Scripts/Microgames/MG2_Rubitals/MG2GameManager.cs)
 [GravityController.cs](MobileGameProject/Assets/Scripts/Microgames/MG2_Rubitals/GravityController.cs)
 [ShipController.cs](MobileGameProject/Assets/Scripts/Microgames/MG2_Rubitals/ShipController.cs)
-[MG2GameManager.cs](MobileGameProject/Assets/Scripts/Microgames/MG2_Rubitals/MG2GameManager.cs)
-
-### Key pull requests
-
-[#14 - MG2 Rubitals, core implementation](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/14)
 
 ---
 
 ## 3. Timing, State and Logic
 
-**Game title:**  Specifine
+**Game title:** Specifine
 
-**Location:** [Microgame documentation](Documentation/Microgames/03-Timing-State-Logic/README.md)
+**Location:** [03-Timing-State-Logic/README.md](Documentation/Microgames/03-Timing-State-Logic/README.md)
 
 **Main technical focus:**  
 Timing, sequencing, changing game states, rules, success/failure conditions or reaction-based gameplay.
 
 ### Primary student-authored scripts
-
-[MG2GameManager.cs](MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine/MG3GameManager.cs)
+| |
+|-|
+[MG3GameManager.cs](MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine/MG3GameManager.cs)
 [MG3PlayerController.cs](MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine/MG3PlayerController.cs)
 [MG3Target.cs](MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine/MG3Target.cs)
-
-### Key pull requests
-
-_Add links to pull requests showing the development and refinement of this microgame._
 
 ---
 
 ## 4. Data, Collections and Algorithms
 
-**Game title:**  U-Sort
+**Game title:** U-Sort
 
-**Location:** [Microgame documentation](/Documentation/Microgames/04-Data-Collections-Algorithms/README.md)
+**Location:** [04-Data-Collections-Algorithms/README.md](/Documentation/Microgames/04-Data-Collections-Algorithms/README.md)
 
 **Main technical focus:**  
 Arrays, lists or other collections together with searching, sorting or ordered data.
 
 ### Primary student-authored scripts
-
-_Add links to the scripts presented as evidence for this microgame._
-
-### Key pull requests
-
-_Add links to pull requests showing the development and refinement of this microgame._
+| |
+|-|
+[MG4GameManager.cs](MobileGameProject\Assets\Scripts\Microgames\MG4_USort\MG4GameManager.cs)
+[ColumnController.cs](MobileGameProject\Assets\Scripts\Microgames\MG4_USort\ColumnController.cs)
+[SlotController.cs](MobileGameProject\Assets\Scripts\Microgames\MG4_USort\SlotController.cs)
 
 ---
 
 # Shared Framework
 
-See [Framework documentation](Documentation/Framework.md).
-
-The framework documentation should explain how the microgames are connected and identify any permitted AI-supported development used to create, review or integrate the framework.
+See [Framework.md](Documentation/Framework.md) for information on how the framework functions with the microgame collection.
 
 ---
 
 # Testing and Debugging
 
-See [Testing documentation](Documentation/Testing.md).
+See [Testing.md](Documentation/Testing.md).
 
-Supporting screenshots, logs, recordings or other evidence may be stored in:
+Supporting screenshots, logs, recordings or other evidence are stored in:
 
 `Evidence/Testing/`
 
@@ -140,9 +126,9 @@ Supporting screenshots, logs, recordings or other evidence may be stored in:
 
 # Performance and Optimisation
 
-See [Performance investigation](Documentation/Performance.md).
+See [Performance.md](Documentation/Performance.md).
 
-Supporting profiler captures, measurements and related evidence may be stored in:
+Supporting profiler captures, measurements and related evidence are stored in:
 
 `Evidence/Performance/`
 
@@ -170,25 +156,19 @@ See [References and Credits](Documentation/References-and-Credits.md).
 
 ## Emulator
 
-_Explain how the submitted project can be run using the emulator used during development._
+1. Open the Unity project.
+2. Open `Assets/Scenes/MainMenu.unity`
+3. Click run to play in emulator.
 
-For example:
+## Physical Device (Android)
 
 1. Open the Unity project.
-2. 
-3. 
-
-## Physical Device
-
-_If physical-device testing was carried out, explain how the project can be built or run on the target device._
-
-For example:
-
-1. 
-2. 
-3. 
-
-If physical-device testing was not possible, briefly state this here.
+2. Go to `File > Build Profiles`
+3. In the Build Profiles window, select `Android` and switch to that platform.
+4. Plug in your Android device you want to build to.
+   - You may need to trust the computer on the Android device, enable debugging in developer settings, and set connection mode to file transfer.
+5. Once connected, select your device in the `Run Device` menu.
+6. Once selected, click `Build and Run` then wait for the game to compile and copy to your connected device.
 
 ---
 
