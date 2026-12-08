@@ -40,7 +40,7 @@ The repository history, branches and pull requests form part of the assessment e
 
 **Game Title:** DuckDuck
 
-**Location:** [01-Movement-Control/README.md](Documentation/Microgames/01-Movement-Control/README.md)
+**README:** [01-Movement-Control/README.md](Documentation/Microgames/01-Movement-Control/README.md)
 
 **Main Technical Focus:**  
 Player movement, navigation or aiming using input, vectors, delta time and game state.
@@ -58,7 +58,7 @@ Player movement, navigation or aiming using input, vectors, delta time and game 
 
 **Game title:** Rubitals
 
-**Location:** [02-Physics-Interaction/README.md](Documentation/Microgames/02-Physics-Interaction/README.md)
+**README:** [02-Physics-Interaction/README.md](Documentation/Microgames/02-Physics-Interaction/README.md)
 
 **Main technical focus:**  
 Physics-based gameplay using forces, velocity, gravity, collisions, triggers or related systems.
@@ -76,7 +76,7 @@ Physics-based gameplay using forces, velocity, gravity, collisions, triggers or 
 
 **Game title:** Specifine
 
-**Location:** [03-Timing-State-Logic/README.md](Documentation/Microgames/03-Timing-State-Logic/README.md)
+**README:** [03-Timing-State-Logic/README.md](Documentation/Microgames/03-Timing-State-Logic/README.md)
 
 **Main technical focus:**  
 Timing, sequencing, changing game states, rules, success/failure conditions or reaction-based gameplay.
@@ -94,7 +94,7 @@ Timing, sequencing, changing game states, rules, success/failure conditions or r
 
 **Game title:** U-Sort
 
-**Location:** [04-Data-Collections-Algorithms/README.md](/Documentation/Microgames/04-Data-Collections-Algorithms/README.md)
+**README:** [04-Data-Collections-Algorithms/README.md](/Documentation/Microgames/04-Data-Collections-Algorithms/README.md)
 
 **Main technical focus:**  
 Arrays, lists or other collections together with searching, sorting or ordered data.
