@@ -34,6 +34,7 @@ This microgame specifically and additionally demonstrates:
 | Script / File |
 |---|
 | [MG1GameManager.cs](../../../MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/MG1GameManager.cs) |
+| [MicrogameSession.cs](../../../MobileGameProject/Assets/Scripts/Framework/MicrogameSession.cs) |
 | [PlayerController.cs](../../../MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/PlayerController.cs) |
 | [HunterController.cs](../../../MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/HunterController.cs) |
 
@@ -62,6 +63,9 @@ https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/63d972056d91260d17f24
 - If the hunter spawn time reaches 0, it instantiates a hunter from a prefab at a random position, and then resets the timer.
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/63d972056d91260d17f2447c67579774eaed3e05/MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/MG1GameManager.cs#L45-L54
+
+### MicrogameSession.cs
+Direct use of [MicrogameSession.cs](../../../MobileGameProject/Assets/Scripts/Framework/MicrogameSession.cs) to primarily manage the phases and UI of the game.
 
 ### PlayerController.cs
 This is the player controller script that handles player movement, as well as input via `UnityEngine.InputSystem`.
