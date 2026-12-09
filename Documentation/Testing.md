@@ -4,13 +4,11 @@ This document records representative evidence of testing and debugging across th
 
 *No AI assistance was used in testing.*
 
-## Edge-Case Testing by Developer
+## Playtest Results
+See [MOD-MGP_W11_Playtest_Results.csv](Evidence\Testing\MOD-MGP_W11_Playtest_Results.csv).
 
-| Microgame / System | Test Focus | Technique Used | Result |
-|---|---|---|---|
-| MG1: DuckDuck | Player is caught in two hunters at once and gets shot. | | |
-| MG2: Rubitals | Reaches destination planet and timer runs out at the same time. | | |
-| MG3: Specifine | Player taps on an area where two targets overlap. | | |
+## Testing Evaluation
+...
 
 ## Fault 1: "Timer resets on pause"
 | | |
