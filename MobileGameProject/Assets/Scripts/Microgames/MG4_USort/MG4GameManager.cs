@@ -1,7 +1,5 @@
 using MicrogameCourse.Framework;
 using UnityEngine;
-using UnityEngine.SocialPlatforms;
-using UnityEngine.UI;
 
 namespace MicrogameCourse.Microgames
 {
@@ -77,17 +75,6 @@ namespace MicrogameCourse.Microgames
             {
                 Session.losingText = $"So you really just sat there and didn't play...\n\nYou sorted the columns {localScore} times in total.";
                 Lose();
-            }
-        }
-
-        private void ColumnSlotAssignmentV2()
-        {
-            for (int i = 0; i < 5; i++) // For each slot...
-            {
-                int j = dataValues[i];
-
-                slots[i].GetComponent<SlotController>().column = columns[j].gameObject;
-                columns[i].GetComponent<ColumnController>().slot = slots[j].gameObject;
             }
         }
 
