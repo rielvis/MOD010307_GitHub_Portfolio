@@ -34,7 +34,8 @@ public class MG3Target : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         bc = GetComponent<BoxCollider2D>();
         bc.size = new Vector2(2f, 1f);
         isActive = false;
-        Respawn();
+        SetTargetAttributes();
+        transform.position = gameManager.targetPoolLocation;
     }
 
     // Update is called once per frame
