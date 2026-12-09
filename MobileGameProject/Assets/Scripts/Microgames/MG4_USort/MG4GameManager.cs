@@ -1,5 +1,6 @@
 using MicrogameCourse.Framework;
 using UnityEngine;
+using UnityEngine.SocialPlatforms;
 using UnityEngine.UI;
 
 namespace MicrogameCourse.Microgames
@@ -67,10 +68,15 @@ namespace MicrogameCourse.Microgames
                 ResetSort();
             }
 
-            if (timer <= 0)
+            if (timer <= 0 && localScore > 0)
             {
                 Session.winningText = $"You sorted the columns {localScore} times in total!";
                 Win();
+            }
+            else if (timer <= 0 && localScore <= 0)
+            {
+                Session.losingText = $"So you really just sat there and didn't play...\n\nYou sorted the columns {localScore} times in total.";
+                Lose();
             }
         }
 
