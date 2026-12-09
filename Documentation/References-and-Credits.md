@@ -25,5 +25,4 @@ The following is a list of online documentation and websites I referred to while
 - [](https://www.geeksforgeeks.org/c-sharp/dictionary-in-c-sharp/)
 - [](https://www.w3schools.com/cs/cs_while_loop.php)
 - [](https://www.dotnetperls.com/shuffle)
-  - *The shuffle script here was used in the randomisation of columns in MG4-USort.*
 - [](https://unityqueen.com/2026/02/07/unity-indexoutofrangeexception-explained-causes-fixes-and-best-practices/)

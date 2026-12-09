@@ -247,7 +247,7 @@ namespace MicrogameCourse.Microgames
             }
         }
 
-        public static void Shuffle<T>(T[] array)
+        public static void Shuffle<T>(T[] array) // NOT STUDENT-AUTHORED. COPIED FROM https://www.dotnetperls.com/shuffle
         {
             for (int i = array.Length - 1; i > 0; i--)
             {
