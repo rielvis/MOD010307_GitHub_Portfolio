@@ -35,8 +35,6 @@ public class MG3Target : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         bc.size = new Vector2(2f, 1f);
         isActive = false;
         Respawn();
-
-        GraphicsSettings.useScriptableRenderPipelineBatching = false; // This makes alpha channel changes show during runtime (f u Unity)
     }
 
     // Update is called once per frame
