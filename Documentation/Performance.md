@@ -91,4 +91,6 @@ Supporting evidence: [Evidence/Performance](../Evidence/Performance/)
 ## Evaluation of Results v2
 After a more proper implementation of object pooling, the frame time is now significantly lower by ~3.43ms. Game and script time are marginally lower on average, however the profiler shows more dips and spikes than before which had a steadier plateau of activity. The hikes and dips are more apparent when the number of pooled objects is increased.
 
-In both results v1 and results v2, there are spikes every other frame. I suspect this is due to running the game in editor, and performance issues have not been noticeable when built to mobile as shown in playtesting (see [Evidence/Testing](../Evidence/Testing/)).
+In both results v1 and results v2, there are spikes every other frame. I suspect this is due to running the game in editor, as the game was tested in the Unity emulator rather than on a target mobile device. This is a limitation of this performance investigation and optimisation process, however performance issues have not been noticeable when built to mobile as shown in playtesting (see [Evidence/Testing](../Evidence/Testing/)).
+
+I am concluding that if the game can run this well with the overhead of the Unity Editor emulator, it is highly likely to run just as well if not better on a mobile device using efficient ARM processors.
