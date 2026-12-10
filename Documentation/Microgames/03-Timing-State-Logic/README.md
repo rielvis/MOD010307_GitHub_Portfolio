@@ -7,13 +7,13 @@ Green and red targets will crawl across the screen, and the player needs to tap 
 The player taps on the screen to tap moving targets.
 
 ## Success / Failure
-**Success condition:**  The player has a positive number of points when the timer runs out.
-**Failure condition:**  The player has a negative number of points when the timer runs out.
+**Success condition:**  The player has a ***positive*** number of points when the timer runs out.
+
+**Failure condition:**  The player has a ***negative*** number of points when the timer runs out.
 
 ## Main Programming Focus
 This microgame primarily demonstrates:
 - Timers
-- Sequencing
 - State changes
 - Win/loss conditions
 
@@ -73,11 +73,13 @@ https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/64adc49bd1ed8cc23d18d
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/64adc49bd1ed8cc23d18d96d17654fb0bedc76ce/MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine/MG3GameManager.cs#L87-L91
 
 `SetBackgroundColor()` uses if statements to set the background color, as determined by the camera, according to the player state.
+- *Evidence: [MG3_Specifine.mp4](../../../../Evidence/Media/v0.1.1/MG3_Specifine.mp4), notice how the background colour changes depending on the player state*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/64adc49bd1ed8cc23d18d96d17654fb0bedc76ce/MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine/MG3GameManager.cs#L112-L117
 
 On `Update()`, unless the game is not running as determined by the guard statement:
 - The game timer is decreased by `Time.deltaTime` and the timer UI is updated.
+  - *Evidence: [MG3_Specifine.mp4](../../../../Evidence/Media/v0.1.1/MG3_Specifine.mp4), notice how the timer runs down*
 - `CyclePlayerState()` and `TargetSpawnCycle()` are called.
 - When the timer reaches 0, it checks whether our score is above or below 0 and calls `Win()` and `Lose()` respectively.
 
@@ -92,10 +94,12 @@ https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/64adc49bd1ed8cc23d18d
 - Once the target spawn timer reaches 0, it sets the upcoming target in the object pool array to active and calls a `Respawn()` method found in MG3Target.cs.
   - It increments the integer noting the next target to spawn by 1, but first checks if the integer is about to exceed the index range and sets it to 0 if that is the case.
   - The target spawn timer is then reset to a random value between half the maximum the timer can be set to and the actual maximum. This is done to create a sense of spontaneity with the target spawn cycle.
+- *Evidence: [MG3_Specifine.mp4](../../../../Evidence/Media/v0.1.1/MG3_Specifine.mp4), notice how the targets come in at seemingly irregular intervals*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/64adc49bd1ed8cc23d18d96d17654fb0bedc76ce/MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine/MG3GameManager.cs#L119-L142
 
 A public `UpdateScore()` method is also declared so it can be called by the player controller. It has a parameter for whether the player hit a correct target, and it increases/decreases the score by 1 depending on that boolean.
+- *Evidence: [MG3_Specifine.mp4](../../../../Evidence/Media/v0.1.1/MG3_Specifine.mp4), notice how when a target is tapped, the score updates*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/64adc49bd1ed8cc23d18d96d17654fb0bedc76ce/MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine/MG3GameManager.cs#L150-L162
 
@@ -103,6 +107,7 @@ https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/64adc49bd1ed8cc23d18d
 This inherits [MicrogameSession.cs](../../../MobileGameProject/Assets/Scripts/Framework/MicrogameSession.cs) to primarily manage the phases and UI of the game.
 
 It has one override for the `Finish()` method to reset the background colour to the game's primary game colour as set in the MicrogameSession.cs.
+- *Evidence: [MG3_Specifine.mp4](../../../../Evidence/Media/v0.1.1/MG3_Specifine.mp4), notice how when the game is over, the background colour is neither red nor green*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/64adc49bd1ed8cc23d18d96d17654fb0bedc76ce/MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine/MG3Session.cs#L8-L13
 
@@ -136,6 +141,7 @@ https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/5956819e5871655f7fcdc
 - The starting position of the target depending on the spawn type
 - The offset of the box collider depending on the spawn position.
   - *If the target spawns on the right, it moves to the left. If it moves to the left, the box collider needs to trail behind it. See issue [#32](https://github.com/rielvis/MOD010307_GitHub_Portfolio/issues/32).*
+- *Evidence: [MG3_Specifine.mp4](../../../../Evidence/Media/v0.1.1/MG3_Specifine.mp4), notice how each target is random in whether it comes from the left or right and is either red or green*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/5956819e5871655f7fcdcad93cb7c59b70c1d5a5/MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine/MG3Target.cs#L76-L113
 
@@ -163,5 +169,4 @@ See [Testing.md - Fault #5: "Tapping unresponsive on mobile"](../../../Documenta
 - Some targets may overlap each other which creates an ambiguity of which target the player taps on. An alternative implementation may snap the Y position of the targets to definitive increments where they would never overlap.
 
 ## Demonstration
-`Evidence/Media/v0.1.1/MG3_Specifine.gif`
-`Evidence/Media/v0.1.1/MG3_Specifine.mp4`
+*Evidence: [MG3_Specifine.mp4](../../../../Evidence/Media/v0.1.1/MG3_Specifine.mp4)*
