@@ -1927,11 +1927,8 @@ MonoBehaviour:
   secondaryGameColor: {r: 0.3207547, g: 0.16461064, b: 0.06808473, a: 1}
   readyPanel: {fileID: 1014193862}
   readyTextObject: {fileID: 842946656}
-  readyText: 'You are a bird and you are being targeted by hunters!
-
-
-    Swipe the
-    screen to dart around the the hunters, and avoid them until the timer runs out!'
+  readyText: You are a bird and you are being targeted by hunters! Swipe the screen
+    to dart around the the hunters, and avoid them until the timer runs out!
   pausePanel: {fileID: 1942511393}
   pauseText: {fileID: 101146547}
   playArea: {fileID: 55231075}
