@@ -144,11 +144,11 @@ See [References and Credits](Documentation/References-and-Credits.md).
 
 | Learning Outcome | Main Evidence |
 |---|---|
-| LO1 – Programming knowledge and syntax | Microgame source code, Microgame READMEs and relevant pull requests |
-| LO2 – Game-engine features and mobile framework | Shared framework, mobile input/UI and framework pull requests |
-| LO3 – Student-authored mobile game components | Identified source files within the four microgames |
-| LO4 – Testing simple game components | Testing documentation, commits, pull requests and supporting evidence |
-| LO5 – Performance evaluation and optimisation | Performance investigation and profiler evidence |
+| LO1 – Programming Knowledge and Explanation | Microgame source code, Microgame READMEs and relevant pull requests |
+| LO2 – Engine and Mobile Framework | Shared framework, mobile input/UI and framework pull requests |
+| LO3 – Student-Authored Microgame Programming | Identified source files within the four microgames |
+| LO4 – Testing, Debugging, and Iterative Development | Testing documentation, commits, pull requests and supporting evidence |
+| LO5 – Performance Evaluation and Optimisation | Performance investigation and profiler evidence |
 
 ---
 
@@ -160,7 +160,7 @@ See [References and Credits](Documentation/References-and-Credits.md).
 2. Open `Assets/Scenes/MainMenu.unity`
 3. Click run to play in emulator.
 
-## Physical Device (Android)
+## Android
 
 1. Open the Unity project.
 2. Go to `File > Build Profiles`
@@ -170,12 +170,21 @@ See [References and Credits](Documentation/References-and-Credits.md).
 5. Once connected, select your device in the `Run Device` menu.
 6. Once selected, click `Build and Run` then wait for the game to compile and copy to your connected device.
 
+## Windows
+
+1. Open the Unity project.
+2. Go to `File > Build Profiles`
+3. In the Build Profiles window, select `Windows` and switch to that platform.
+4. Ensure `Architecture` is set to your target device architecture and `Build and Run on` is set to `Local Machine` if your local machine is the build target.
+5. Once selected, click `Build and Run` then wait for the game to compile and copy to your connected device.
+
 ---
 
 # Submission State
 
-**Git tag / release:**  
-**Commit hash:**  
+**Git tag / release:**  [v0.1.1](https://github.com/rielvis/MOD010307_GitHub_Portfolio/releases/tag/v0.1.1)
+
+**Commit hash:**  98fbb05a403be9b163d20238ee10e3856d2feae4
 
 The version identified above is the version submitted for assessment.
 
