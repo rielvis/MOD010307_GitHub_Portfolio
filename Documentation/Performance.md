@@ -18,7 +18,7 @@ Specifine instantiates multiple targets on the screen at once. Investigation and
 | Scripts (ms) | 0.69ms |
 | Garbage (bytes per frame) | ~86B |
 
-Supporting evidence: `Evidence/Performance/...`
+Supporting evidence: [Evidence/Performance](../Evidence/Performance/)
 
 ## Experimental Measurements
 | Row | Change | Frame (ms) | Game (ms) | Scripts (ms) | Garbage (bytes per frame) |
@@ -29,7 +29,7 @@ Supporting evidence: `Evidence/Performance/...`
 |P0.3| Decrease spawn delay to 0.1s | 11.18ms | 0.83ms | 0.83ms | ~215B |
 |P0.4| Decrease spawn delay to 0.001s | 13.2ms | 1.19ms | 1.2ms | ~215B |
 
-Supporting evidence: `Evidence/Performance/...`
+Supporting evidence: [Evidence/Performance](../Evidence/Performance/)
 
 ## Analysis
 From the experimental measurements of decreasing spawn delay (increasing spawn rate), the time it takes to process increases accordingly. All level readings appear to be below 16.7ms for a 60fps experience.
@@ -40,7 +40,7 @@ Target behaviour with these measurements is as follows:
 - When each target reaches a set position off screen, it is destroyed.
 
 ## Changes
-Upon evaluating suggestions from AI following the above readings and analysis (see [AIDeclaration.md]() in `MG3: Specifine` section), I will implement the following changes:
+Upon evaluating suggestions from AI following the above readings and analysis (see [AIDeclaration.md](../Documentation/AIDeclaration.md) in `MG3: Specifine` section), I will implement the following changes:
 - Object pooling the targets instead of instantiate-destroying them
 - Review code being run in update for redundancies
 - Set a maximum limit for targets in play
@@ -56,7 +56,7 @@ Upon evaluating suggestions from AI following the above readings and analysis (s
 |P2| Remove redundant code in MG3Target.Update() assigning BoxCollider value | 10.56ms | 0.74ms | 0.74ms | ~86B |
 |P3| Implement random variable speed to eliminate uniformity of movement | 10.61ms | 0.74ms | 0.74ms | ~86B |
 
-Supporting evidence: `Evidence/Performance/...`
+Supporting evidence: [Evidence/Performance](../Evidence/Performance/)
 
 ## Evaluation of Results v1
 The frame time, game time, and scripts time seem to have risen after implementing object pooling. This is the opposite effect of what was expected. Through professional guidance, I realise this is due to the objects never being properly disabled during play. Instead, the targets just immediately respawn. In other words, it was an incorrect implementation of object pooling.
@@ -76,7 +76,7 @@ Unless the targets can be re-enabled internally while disabled, use of an array 
 |P0| Baseline, spawn delay @ 2s | 10.38ms | 0.69ms | 0.69ms | ~86B |
 |P4| Reimplement object pooling, maximum number of targets set to 6 | 6.95ms | 0.67ms | 0.67ms | ~64B |
 
-Supporting evidence: `Evidence/Performance/...`
+Supporting evidence: [Evidence/Performance](../Evidence/Performance/)
 
 ### Experimental Measurements
 | Row | Change | Frame (ms) | Game (ms) | Scripts (ms) | Garbage (bytes per frame) |
@@ -86,9 +86,9 @@ Supporting evidence: `Evidence/Performance/...`
 |P5| Increase maximum number of targets to 10 | 7.23ms | 0.63ms | 0.63ms | ~64B |
 |P6| Increase maximum number of targets to 100 | 8.2ms | 1.1ms | 1.1ms | ~64B |
 
-Supporting evidence: `Evidence/Performance/...`
+Supporting evidence: [Evidence/Performance](../Evidence/Performance/)
 
 ## Evaluation of Results v2
 After a more proper implementation of object pooling, the frame time is now significantly lower by ~3.43ms. Game and script time are marginally lower on average, however the profiler shows more dips and spikes than before which had a steadier plateau of activity. The hikes and dips are more apparent when the number of pooled objects is increased.
 
-In both results v1 and results v2, there are spikes every other frame. I suspect this is due to running the game in editor, and performance issues have not been noticeable when built to mobile as shown in playtesting (see [Evidence/Testing]()).
+In both results v1 and results v2, there are spikes every other frame. I suspect this is due to running the game in editor, and performance issues have not been noticeable when built to mobile as shown in playtesting (see [Evidence/Testing](../Evidence/Testing/)).
