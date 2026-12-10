@@ -185,7 +185,7 @@ See [References and Credits](Documentation/References-and-Credits.md) for links 
 
 **Git tag / release:**  [v0.1.1](https://github.com/rielvis/MOD010307_GitHub_Portfolio/releases/tag/v0.1.1)
 
-**Commit hash:** 94b3a7a65929f4bbaae086bc6fa444ee40855b46
+**Commit hash:** e86a4f4377aa92ee85ee423e9f6d72cb4e3d35a8
 
 The version identified above is the version submitted for assessment.
 
