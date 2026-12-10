@@ -86,7 +86,7 @@ https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/4bce93a629450de404364
 - [X] Game timer
 
 ## Evidence & Integration with Microgames
-See [Evidence/Media/v0.1.1/MicrogameSessionConnections/](../../../../Evidence/Media/v0.1.1/).
+See [Evidence/Media/v0.1.1/](../../../../Evidence/Media/v0.1.1/).
 
 *See [Evidence: MicrogameCollection.mp4](../../../../Evidence/Media/v0.1.1/MicrogameCollection.mp4).*
 
