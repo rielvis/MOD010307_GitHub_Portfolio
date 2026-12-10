@@ -11,7 +11,7 @@ Links to significant directories of iterative development.
 ### Pull Requests
 - [Added framework - #1](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/1)
 - [Feature/pause menu - #19](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/19)
-- [... - #27](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/27)
+- [Fix win/loss text and logic - #27](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/27)
 - [W11 debugging - #36](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/36)
 
 ### Issues
@@ -27,9 +27,9 @@ Links to significant directories of iterative development.
 - [`lo5-performance` : *Assets/Scripts/Microgames/MG1_DuckDuck*](https://github.com/rielvis/MOD010307_GitHub_Portfolio/commits/lo5-performance/MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck)
 
 ### Pull Requests
-- [... - #8](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/8)
-- [... - #17](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/17)
-- [... - #23](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/23)
+- [Merge initial implementation of MG1 - #8](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/8)
+- [Pointer-based input and game automation for MG1 and MG3 - #17](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/17)
+- [Refine and connect MG1 with framework - #23](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/23)
 - [W11 debugging - #36](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/36)
 
 ### Issues
@@ -51,9 +51,9 @@ After Week 11 playtest and debugging:
 - [`lo5-performance` : *Assets/Scripts/Microgames/MG2_Rubitals*](https://github.com/rielvis/MOD010307_GitHub_Portfolio/commits/lo5-performance/MobileGameProject/Assets/Scripts/Microgames/MG2_Rubitals)
 
 ### Pull Requests
-- [... - #14](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/14)
-- [... - #18](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/18)
-- [... - #24](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/24)
+- [Merge initial implementation of MG2 - #14](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/14)
+- [Implement mobile input for MG2 - #18](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/18)
+- [Refine and connect MG2 with framework - #24](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/24)
 - [W11 debugging - #36](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/36)
 
 ### Issues
@@ -74,8 +74,8 @@ After Week 11 playtest and debugging:
 - [`lo5-performance` : *Assets/Scripts/Microgames/MG3_Specifine*](https://github.com/rielvis/MOD010307_GitHub_Portfolio/commits/lo5-performance/MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine)
 
 ### Pull Requests
-- [... - #17](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/17)
-- [... - #25](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/25)
+- [Pointer-based input and game automation for MG1 and MG3 - #17](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/17)
+- [Refine and connect MG3 with framework - #25](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/25)
 - [W11 debugging - #36](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/36)
 - [Lo5 performance - #37](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/37)
 
@@ -94,8 +94,8 @@ After Week 11 playtest and debugging:
 - [`lo5-performance` : *Assets/Scripts/Microgames/MG4_USort*](https://github.com/rielvis/MOD010307_GitHub_Portfolio/commits/lo5-performance/MobileGameProject/Assets/Scripts/Microgames/MG4_USort)
 
 ### Pull Requests
-- [... - #22](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/22)
-- [... - #26](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/26)
+- [Merge initial implementation of MG4 - #22](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/22)
+- [Refine and connect MG4 with framework - #26](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/26)
 - [W11 debugging - #36](https://github.com/rielvis/MOD010307_GitHub_Portfolio/pull/36)
 
 ### Issues
