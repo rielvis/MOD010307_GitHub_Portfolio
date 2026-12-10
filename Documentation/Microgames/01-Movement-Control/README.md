@@ -53,14 +53,17 @@ This script only has two methods: `Update()` and `HunterSpawnCycle()`.
 `Update()` runs every frame, but only if the game is running according to an inherited boolean value. If it runs:
 - An inherited timer variable ticks down by `Time.deltaTime` which is the amount of time elapsed between frames.
 - UI objects for the game timer and score are updated.
+  - *Evidence: [MG1_DuckDuck.mp4](../../../../Evidence/Media/v0.1.1/MG1_DuckDuck.mp4) @ 0m4s, notice the timer going down*
 - `HunterSpawnCycle()` is ran.
 - It checks whether the timer has reached 0 and that the player isn't hit, and calls the inherited `Win()` and `Lose()` functions respectively.
+  - *Evidence: [MG1_DuckDuck.mp4](../../../../Evidence/Media/v0.1.1/MG1_DuckDuck.mp4) @ 0m22s & 0m41s*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/63d972056d91260d17f2447c67579774eaed3e05/MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/MG1GameManager.cs#L25-L43
 
 `HunterSpawnCycle()` is called once every frame via `Update()`.
 - It subtracts a hunter spawn timer variable down by `Time.deltaTime`.
 - If the hunter spawn time reaches 0, it instantiates a hunter from a prefab at a random position, and then resets the timer.
+  - *Evidence: [MG1_DuckDuck.mp4](../../../../Evidence/Media/v0.1.1/MG1_DuckDuck.mp4), notice the regular spawning of hunters*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/63d972056d91260d17f2447c67579774eaed3e05/MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/MG1GameManager.cs#L45-L54
 
@@ -86,6 +89,7 @@ On `Start()`:
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/63d972056d91260d17f2447c67579774eaed3e05/MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/PlayerController.cs#L43-L51
 
 On `Update()`, the methods `SwipeInputHandler()`, `DartPlayer()`, and `SetPlayerSpeed()` are called every frame.
+- *Evidence: [MG1_DuckDuck.mp4](../../../../Evidence/Media/v0.1.1/MG1_DuckDuck.mp4), notice how swiping results in the player moving in the general direction of the swipe*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/63d972056d91260d17f2447c67579774eaed3e05/MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/PlayerController.cs#L53-L58
 
@@ -138,6 +142,7 @@ On `Update()`, it runs the timer and changes the color of the hunter every frame
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/63d972056d91260d17f2447c67579774eaed3e05/MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/HunterController.cs#L41-L45
 
 `SetRandomSize()` has two parameters for the minimum and maximum value to randomise within. It assigns those parameters to a local float variable, then sets the hunter's scale uniformly to that local variable.
+- *Evidence: [MG1_DuckDuck.mp4](../../../../Evidence/Media/v0.1.1/MG1_DuckDuck.mp4), notice how the hunters spawn at different sizes*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/63d972056d91260d17f2447c67579774eaed3e05/MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/HunterController.cs#L47-L52
 
@@ -150,12 +155,14 @@ https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/63d972056d91260d17f24
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/63d972056d91260d17f2447c67579774eaed3e05/MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/HunterController.cs#L59-L69
 
 `ChangeColor()` is also run every frame. It takes the current value of the timer, divides it against the maximum value for the timer, and then multiplies the result against the green value of the hunter's sprite renderer colour element. This makes the hunter start yellow when they spawn, but slowly fade to red the closer it gets to shooting.
+- *Evidence: [MG1_DuckDuck.mp4](../../../../Evidence/Media/v0.1.1/MG1_DuckDuck.mp4), notice how the hunters gradually change from yellow to red as they get closer to shooting*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/63d972056d91260d17f2447c67579774eaed3e05/MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/HunterController.cs#L71-L74
 
 `Shoot()` is called when the hunter's timer reaches 0. It checks whether the player is seen by the hunter...
 - If the player is seen, it sets the game manager variable for whether the player is hit to true. Otherwise, it sets it to false and adds +1 to the game's local score.
 - In both cases, the game object for the hunter is destroyed.
+  - *Evidence: [MG1_DuckDuck.mp4](../../../../Evidence/Media/v0.1.1/MG1_DuckDuck.mp4), notice how every time a hunter disappears, the score goes up, and then when it is supposed to disappear while the player is inside the game is set to lose*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/63d972056d91260d17f2447c67579774eaed3e05/MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/HunterController.cs#L76-L90
 
@@ -168,7 +175,7 @@ See [Testing.md - Fault #2: "Swiping feels delayed"](../../../Documentation/Test
 
 ## Limitations
 - Although the hunters have a visual indication of when they're about to shoot by changing gradually to red, an additional indicator at the end like a flashing of the sprite or color may better indicate that.
-- No feedback beyond the header counter to indicate scoring when the player successfully avoids a hunter.
+- No feedback beyond the header counter to indicate scoring when the player successfully avoids a hunter. Audio sfx of a shot sound could be utilised.
 
 ## Demonstration
-`Evidence/Media/...`
+*Evidence: [MG1_DuckDuck.mp4](../../../../Evidence/Media/v0.1.1/MG1_DuckDuck.mp4)*
