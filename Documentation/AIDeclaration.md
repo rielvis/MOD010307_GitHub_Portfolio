@@ -133,7 +133,7 @@
     ```
 
 #### Q: (Uploading GameController.cs, PlayerController.cs, HunterController.cs) Please identify programming focuses and technical areas demonstrated in these Unity C# scripts. Examples might include movement, vectors, delta time, physics, collisions, timing, Boolean logic, collections, searching or sorting.
-- *Identified 14 programming areas, some then listed as additional focuses in [01-Movement-Control.md](Documentation\Microgames\01-Movement-Control).*
+- *Identified 14 programming areas, some then listed as additional focuses in [01-Movement-Control/README.md](../Documentation/Microgames/01-Movement-Control/README.md).*
 
 ## MG2: Rubitals
 #### Q: Tell me about impulses and/or signals in Unity C#
@@ -307,7 +307,7 @@
 #### Q: In Unity C#, I want to assign a new colour to a SpriteRenderer. I want to keep it's current colour and only change the alpha channel. How do I assign the colour it already is?
 - *Was told to reference the alpha channel directly by putting the component in a variable. I had already tried this and it did not behave as intended, so debugging continued without AI assistance here.*
 
-#### Q: I have the following performance (section from [Performance.md]() included) readings and analysis of a game in Unity where targets fly across the screen and you need to tap them. The measurements show an increase in the spawn rate (decrease in the delay) of those targets. Please suggest some improvements I could make to the target behaviour (or other suspected behaviour) to make a worthwhile improvement. Do not generate code.
+#### Q: I have the following performance (section from [Performance.md](../Documentation/Performance.md) included) readings and analysis of a game in Unity where targets fly across the screen and you need to tap them. The measurements show an increase in the spawn rate (decrease in the delay) of those targets. Please suggest some improvements I could make to the target behaviour (or other suspected behaviour) to make a worthwhile improvement. Do not generate code.
 - Suggested the following improvements:
   - Object pooling to reduce overhead of instantiation and destruction of targets.
   - Review target movement for unnecessary per-frame code.
@@ -319,7 +319,7 @@
 - *Explained how not all code paths return a value. Suggested not expecting to return anything. Code was later refactored to make this snippet redundant.*
 
 #### Q: Is there a Unity function that makes randomisation of array items easy?
-- *The following code was produced, an example of Fisher-Yates shuffle. Code exists in [MG4GameManager.cs](MobileGameProject\Assets\Scripts\Microgames\MG4_USort\MG4GameManager.cs).*
+- *The following code was produced, an example of Fisher-Yates shuffle. Code exists in [MG4GameManager.cs](../MobileGameProject/Assets/Scripts/Microgames/MG4_USort/MG4GameManager.cs).*
   ```
   public static void Shuffle<T>(T[] array)
   {
