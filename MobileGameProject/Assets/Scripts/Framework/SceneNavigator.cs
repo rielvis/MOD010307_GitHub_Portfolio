@@ -14,11 +14,6 @@ namespace MicrogameCourse.Framework
 
         private bool isLoading;
 
-        public void OpenPractice()
-        {
-            Load(PracticeScene);
-        }
-
         public void OpenMG1()
         {
             Load(MG1);
