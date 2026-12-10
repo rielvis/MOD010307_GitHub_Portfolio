@@ -123,6 +123,10 @@ Variables are initially declared to do the following:
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/f4a4647e98c3f5ea4691fdfb47f154aa89a4d999/MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine/MG3Target.cs#L8-L27
 
+`OnPointerDown` is called to check whether the player state matches the target. If it does, it scores a point. Otherwise, it deducts a point. `OnPointerUp` is necessary to declare when using the down method.
+
+https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/7332ca2727e27eca49d4c07d3cad07fb8dd8526f/MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine/MG3Target.cs#L48-L74
+
 On `Start()`:
 - The game manager, sprite renderer, and box collider variables are assigned.
 - The box collider's size is set to an area larger than the sprite itself.
