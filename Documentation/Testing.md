@@ -4,7 +4,7 @@ This document records representative evidence of testing and debugging across th
 
 *No AI assistance was used in testing.*
 
-## Testing Evaluation
+## Playtest Evaluation
 To conduct testing, a playtest session was organised.
 - Playtesters were given a v0.1.0 build of the game.
 - The developer-observer let them play the games independently, occasional interruptions where instructions were not clear enough.
@@ -13,12 +13,12 @@ To conduct testing, a playtest session was organised.
   - Details of the playtest and overall ratings before game-specific opinions
   - Game-specific questions regarding the primary input method, the appeared performance, overall difficulty and enjoyment, and any bugs encountered while playing.
 
-### Strengths
+### Strengths of Playtest
 The observer used an interview method to gather the data rather than giving the playtesters a form to fill out. This was done to foster more of a natural discussion so minor details could be clocked if the observer deemed them more important.
 
 For questions that asked for a numbered rating, 3 stars were used instead of a traditional 5 or 10. This was done to simplify the judgement process to 3 qualities: "bad", "meh", and "good".
 
-### Limitations
+### Limitations of Playtest
 The 3-number rating system, although intentionally simple, seemed to be too limiting. Playtesters appeared to have wanted finer judgement options. To address this and maintain the 3-quality system, perhaps a 6-number or 9-number rating system would suffice as they can be divided easily into 3 levels.
 
 Some questions were skipped due to recording results from two players simultaneously, as well as having a limited amount of time for the playtest session. Skipped questions would have asked for specific notes or opinions on the games. And due to the limited facilitation of the playtest, some data may have also been missed from the record. In future, a good observer-to-playtester ratio should avoid having more playtesters than observers, such as 1:1 or 2:1.
@@ -274,3 +274,12 @@ Steps:
 | | |
 |-|-|
 |Frequency| (In theory) 0/5; 0% |
+
+## Testing Evaluation
+Testing allowed the developer to identify issues that they did not notice as well as confirming minor issues to be larger than anticipated.
+- The developer had not expected faults #1, #3 and #4, and testing helped identify them.
+- The developer was aware of faults #2, #5, and #6, but had underestimated the effect they would have on the enjoyment of the game.
+
+Upon finding a fault, running through the cycle of hypothesis, iteration, and observation to solve the issue proved to be a valuable framework for addressing the issues explicitly. If a project on-boards multiple people to develop it, having this procedure helps make the teamwork predictable and the project more manageable.
+
+A limitation found with this is the time it takes from development to document the issues. For solo developers testing new game ideas, rapid prototyping is performed to quickly build an idea. However, it is only the documentation that takes time and not the procedure itself. The developer of this project found they were already utilising the steps of hypothesis, iteration, and observation implicitly, especially early on in development.
