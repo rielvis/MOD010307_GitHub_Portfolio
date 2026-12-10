@@ -2,13 +2,13 @@
 
 ## Purpose
 
-*The framework works via 3 scripts: [MicrogameSession.cs](../../../../MobileGameProject/Assets/Scripts/Framework/MicrogameSession.cs), [MicrogameBehaviour.cs](../../../../MobileGameProject/Assets/Scripts/Framework/MicrogameBehaviour.cs), and [SceneNavigator.cs](../../../../MobileGameProject/Assets/Scripts/Framework/SceneNavigator.cs). The framework intends to handle common game management and navigation independently from each game, and for integration with each game.*
+*The framework works via 3 scripts: [MicrogameSession.cs](../MobileGameProject/Assets/Scripts/Framework/MicrogameSession.cs), [MicrogameBehaviour.cs](../MobileGameProject/Assets/Scripts/Framework/MicrogameBehaviour.cs), and [SceneNavigator.cs](../MobileGameProject/Assets/Scripts/Framework/SceneNavigator.cs). The framework intends to handle common game management and navigation independently from each game, and for integration with each game.*
 
 | Component | Responsibility |
 |---|---|
-| [MicrogameSession.cs](../../../../MobileGameProject/Assets/Scripts/Framework/MicrogameSession.cs) | Holds variables for common elements across the microgames. This includes an enum to track what phase the game is in, as well as references to common GameObjects. It also carries methods that are called by UI buttons and other game logic scripts to transition between game phases. |
-| [MicrogameBehaviour.cs](../../../../MobileGameProject/Assets/Scripts/Framework/MicrogameBehaviour.cs) | A more basic script that has a reference to the [MicrogameSession.cs](../../../../MobileGameProject/Assets/Scripts/Framework/MicrogameSession.cs) and a boolean value for whether the game is running or not. It also has short methods to call to begin or end the game, and for when the player wins or loses the game. |
-| [SceneNavigator.cs](../../../../MobileGameProject/Assets/Scripts/Framework/SceneNavigator.cs) | Carries references and methods to the different microgame scenes. These methods are accessed by buttons in the main menu and the intermediate menus in the microgames. |
+| [MicrogameSession.cs](../MobileGameProject/Assets/Scripts/Framework/MicrogameSession.cs) | Holds variables for common elements across the microgames. This includes an enum to track what phase the game is in, as well as references to common GameObjects. It also carries methods that are called by UI buttons and other game logic scripts to transition between game phases. |
+| [MicrogameBehaviour.cs](../MobileGameProject/Assets/Scripts/Framework/MicrogameBehaviour.cs) | A more basic script that has a reference to the [MicrogameSession.cs](../MobileGameProject/Assets/Scripts/Framework/MicrogameSession.cs) and a boolean value for whether the game is running or not. It also has short methods to call to begin or end the game, and for when the player wins or loses the game. |
+| [SceneNavigator.cs](../MobileGameProject/Assets/Scripts/Framework/SceneNavigator.cs) | Carries references and methods to the different microgame scenes. These methods are accessed by buttons in the main menu and the intermediate menus in the microgames. |
 
 ## How it Works
 ### MicrogameSession.cs
@@ -71,7 +71,7 @@ It first declares string variables to match the name of the scene files.
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/4bce93a629450de404364265bc132d32fb01553d/MobileGameProject/Assets/Scripts/Framework/SceneNavigator.cs#L8-L13
 
 It then has methods to load each of the scenes. These methods are then bound to specific UI buttons throughout the game.
-- *[Evidence: MicrogameCollection.mp4](../../../../Evidence/Media/v0.1.1/MicrogameCollection.mp4), notice how each button leads to the respective scene*
+- *[Evidence: MicrogameCollection.mp4](../Evidence/Media/v0.1.1/MicrogameCollection.mp4), notice how each button leads to the respective scene*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/4bce93a629450de404364265bc132d32fb01553d/MobileGameProject/Assets/Scripts/Framework/SceneNavigator.cs#L17-L45
 
@@ -86,9 +86,9 @@ https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/4bce93a629450de404364
 - [X] Game timer
 
 ## Evidence & Integration with Microgames
-See [Evidence/Media/v0.1.1/](../../../../Evidence/Media/v0.1.1/).
+See [Evidence/Media/v0.1.1/](../Evidence/Media/v0.1.1/).
 
-*See [Evidence: MicrogameCollection.mp4](../../../../Evidence/Media/v0.1.1/MicrogameCollection.mp4).*
+*See [Evidence: MicrogameCollection.mp4](../Evidence/Media/v0.1.1/MicrogameCollection.mp4).*
 
 ## AI-Supported Development
 
