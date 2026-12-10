@@ -4,11 +4,29 @@ This document records representative evidence of testing and debugging across th
 
 *No AI assistance was used in testing.*
 
-## Playtest Results
-See [MOD-MGP_W11_Playtest_Results.csv](Evidence\Testing\MOD-MGP_W11_Playtest_Results.csv).
-
 ## Testing Evaluation
-...
+To conduct testing, a playtest session was organised.
+- Playtesters were given a v0.1.0 build of the game.
+- The developer-observer let them play the games independently, occasional interruptions where instructions were not clear enough.
+- After the playtesters played all of the games, the observer asked a series of questions to fill a Microsoft form. The questions asked:
+  - Behavioural information about the players like gaming frequency, preferred platforms, and favourite games.
+  - Details of the playtest and overall ratings before game-specific opinions
+  - Game-specific questions regarding the primary input method, the appeared performance, overall difficulty and enjoyment, and any bugs encountered while playing.
+
+### Strengths
+The observer used an interview method to gather the data rather than giving the playtesters a form to fill out. This was done to foster more of a natural discussion so minor details could be clocked if the observer deemed them more important.
+
+For questions that asked for a numbered rating, 3 stars were used instead of a traditional 5 or 10. This was done to simplify the judgement process to 3 qualities: "bad", "meh", and "good".
+
+### Limitations
+The 3-number rating system, although intentionally simple, seemed to be too limiting. Playtesters appeared to have wanted finer judgement options. To address this and maintain the 3-quality system, perhaps a 6-number or 9-number rating system would suffice as they can be divided easily into 3 levels.
+
+Some questions were skipped due to recording results from two players simultaneously, as well as having a limited amount of time for the playtest session. Skipped questions would have asked for specific notes or opinions on the games. And due to the limited facilitation of the playtest, some data may have also been missed from the record. In future, a good observer-to-playtester ratio should avoid having more playtesters than observers, such as 1:1 or 2:1.
+
+### Results
+*Playtest Results: [MOD-MGP_W11_Playtest_Results.csv](Evidence\Testing\MOD-MGP_W11_Playtest_Results.csv)*
+
+After playtesting, the below faults were identified as a priority for investigation and resolution.
 
 ## Fault 1: "Timer resets on pause"
 | | |
@@ -43,9 +61,9 @@ Steps:
 |Cause| The `ResumeGame()` function was including scripts that should only happen at the start of the game, not during. |
 
 ### Fix
-| | |
-|-|-|
-|Change| #a3ed15067aa19979c83f84c6d5a9d9857fde5143 |
+| Change | Commit | Details |
+|-|-|-|
+|C1| a3ed15067aa19979c83f84c6d5a9d9857fde5143 | Set the game `IsRunning` boolean instead of calling the `Begin()` method |
 
 ### Validate
 | | |
