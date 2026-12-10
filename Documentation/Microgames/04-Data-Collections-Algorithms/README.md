@@ -57,7 +57,7 @@ The `Begin()` method is overridden to:
 - Run a for loop to assign the X positions of the slots to the slot positions float array.
 - Set the midpoint positions variables using the slot positions float array.
 - Call a `RandomiseColumnOrder()` method.
-- *Evidence: [MG4_USort.mp4](../../../../Evidence/Media/v0.1.1/MG4_USort.mp4), notice how the columns are in a random order when the game starts*
+- *Evidence: [MG4_USort.mp4](../../../Evidence/Media/v0.1.1/MG4_USort.mp4), notice how the columns are in a random order when the game starts*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/38c004f960c8b5dce3fa9940d7a5ef34218a6bf4/MobileGameProject/Assets/Scripts/Microgames/MG4_USort/MG4GameManager.cs#L31-L50
 
@@ -78,7 +78,7 @@ https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/38c004f960c8b5dce3fa9
 `CheckColumnOrder()` is a method to check whether or not the columns are in order via a linear search algorithm, and then either scores a point or re-randomises depending on the boolean parameter for whether we want to score a point.
 - First, it runs the linear search with a for loop and checks each column against the slot it is in. If it finds that a column's data value does not match the data value of the slot it is in, then it sets the boolean for whether a column is in order to false and breaks from the loop. Otherwise, if all columns are in order, it sets that boolean to true.
 - Then, it does one of two things depending on the `scoreIfInOrder` boolean parameter. If we want to score, we call a `Score()` method. Otherwise, the code from the `RandomiseColumnOrder()` is run and booleans/references are set accordingly.
-- *Evidence: [MG4_USort.mp4](../../../../Evidence/Media/v0.1.1/MG4_USort.mp4), notice how the score goes up when they are sorted correctly and that it never randomises in correct order*
+- *Evidence: [MG4_USort.mp4](../../../Evidence/Media/v0.1.1/MG4_USort.mp4), notice how the score goes up when they are sorted correctly and that it never randomises in correct order*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/38c004f960c8b5dce3fa9940d7a5ef34218a6bf4/MobileGameProject/Assets/Scripts/Microgames/MG4_USort/MG4GameManager.cs#L149-L192
 
@@ -89,7 +89,7 @@ https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/38c004f960c8b5dce3fa9
 On `Update()`, unless the game is not running:
 - The game timer is decreased by `Time.deltaTime` every frame and timer UI is set accordingly.
 - If the score feedback timer is greater than 0, it sets the play area colour to green and decreases that timer by `Time.deltaTime`. Otherwise, it calls `ResetSort()`.
-  - *Evidence: [MG4_USort.mp4](../../../../Evidence/Media/v0.1.1/MG4_USort.mp4), notice how the play area turns green for a brief moment when the player scores*
+  - *Evidence: [MG4_USort.mp4](../../../Evidence/Media/v0.1.1/MG4_USort.mp4), notice how the play area turns green for a brief moment when the player scores*
 - If the timer is set to 0 and the score is greater than 0, it sets the winning text and calls the `Win()` method.
 - It also checks whether the timer is set to 0 and the score is less than or equal to 0. In that case, it sets the losing text as so and calls the `Lose()` method.
 
@@ -108,7 +108,7 @@ The `ColumnSlotAssignment()` method is a long repetitive method (identified as a
 - Second, it checks if the column is in a specific slot area
 - Third, it checks whether the slot in the area has a column assigned that isn't the dragged column
   - If so, it sets the slot the dragged column is nearest to as the empty slot, then sets the dragged column as belonging to that slot.
-- *Evidence: [MG4_USort.mp4](../../../../Evidence/Media/v0.1.1/MG4_USort.mp4), this method is largely responsible for getting the columns to shift their positions as the player drags one of the columns*
+- *Evidence: [MG4_USort.mp4](../../../Evidence/Media/v0.1.1/MG4_USort.mp4), this method is largely responsible for getting the columns to shift their positions as the player drags one of the columns*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/38c004f960c8b5dce3fa9940d7a5ef34218a6bf4/MobileGameProject/Assets/Scripts/Microgames/MG4_USort/MG4GameManager.cs#L81-L147
 
@@ -148,12 +148,12 @@ On `Update()`:
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/38c004f960c8b5dce3fa9940d7a5ef34218a6bf4/MobileGameProject/Assets/Scripts/Microgames/MG4_USort/ColumnController.cs#L39-L49
 
 `ChangePosition()` calculates where the player is touching on the screen, correlates that to a world position, and then updates the position of that column to the X position of where the player drags while maintaining the original Y and Z positions. This creates a sliding effect as the player drags the columns into order. It then calls the `ColumnSlotAssignment()` method to update which columns and slots belong to each other.
-- *Evidence: [MG4_USort.mp4](../../../../Evidence/Media/v0.1.1/MG4_USort.mp4), notice how when the player drags the column, it follows where they drag in a linear sliding motion*
+- *Evidence: [MG4_USort.mp4](../../../Evidence/Media/v0.1.1/MG4_USort.mp4), notice how when the player drags the column, it follows where they drag in a linear sliding motion*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/38c004f960c8b5dce3fa9940d7a5ef34218a6bf4/MobileGameProject/Assets/Scripts/Microgames/MG4_USort/ColumnController.cs#L65-L73
 
 `SnapPosition()` sets the position of the column to the position of the slot it belongs to.
-- *Evidence: [MG4_USort.mp4](../../../../Evidence/Media/v0.1.1/MG4_USort.mp4), notice how when the player lets go of a column, it snaps into position*
+- *Evidence: [MG4_USort.mp4](../../../Evidence/Media/v0.1.1/MG4_USort.mp4), notice how when the player lets go of a column, it snaps into position*
 
 https://github.com/rielvis/MOD010307_GitHub_Portfolio/blob/38c004f960c8b5dce3fa9940d7a5ef34218a6bf4/MobileGameProject/Assets/Scripts/Microgames/MG4_USort/ColumnController.cs#L75-L78
 
@@ -172,4 +172,4 @@ See [Testing.md - Fault #6: "Columns randomise in correct order"](../../../Docum
 - An alternative implementation would be more dynamic. Such an implementation would allow for changing the number of columns in the Unity Editor or an in-game setting to change the difficulty by having more columns to sort.
 
 ## Demonstration
-*Evidence: [MG4_USort.mp4](../../../../Evidence/Media/v0.1.1/MG4_USort.mp4)*
+*Evidence: [MG4_USort.mp4](../../../Evidence/Media/v0.1.1/MG4_USort.mp4)*
