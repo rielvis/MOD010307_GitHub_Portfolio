@@ -30,7 +30,7 @@ This repository also contains evidence of:
 - performance profiling and optimisation;
 - responsible use of generative AI where permitted.
 
-The repository history, branches and pull requests form part of the assessment evidence. Also see [Development-History.md](Documentation\Development-History.md) linking to such.
+The repository history, branches and pull requests form part of the assessment evidence. Also see [Development-History.md](Documentation/Development-History.md) linking to such.
 
 ---
 
@@ -49,6 +49,7 @@ Player movement, navigation or aiming using input, vectors, delta time and game 
 | |
 |-|
 [MG1GameManager.cs](MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/MG1GameManager.cs)
+[MG1Session.cs](MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/MG1Session.cs)
 [HunterController.cs](MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/HunterController.cs)
 [PlayerController.cs](MobileGameProject/Assets/Scripts/Microgames/MG1_DuckDuck/PlayerController.cs)
 
@@ -67,7 +68,9 @@ Physics-based gameplay using forces, velocity, gravity, collisions, triggers or 
 | |
 |-|
 [MG2GameManager.cs](MobileGameProject/Assets/Scripts/Microgames/MG2_Rubitals/MG2GameManager.cs)
+[MG2Session.cs](MobileGameProject/Assets/Scripts/Microgames/MG2_Rubitals/MG2Session.cs)
 [GravityController.cs](MobileGameProject/Assets/Scripts/Microgames/MG2_Rubitals/GravityController.cs)
+[PlanetController.cs](MobileGameProject/Assets/Scripts/Microgames/MG2_Rubitals/PlanetController.cs)
 [ShipController.cs](MobileGameProject/Assets/Scripts/Microgames/MG2_Rubitals/ShipController.cs)
 
 ---
@@ -85,6 +88,7 @@ Timing, sequencing, changing game states, rules, success/failure conditions or r
 | |
 |-|
 [MG3GameManager.cs](MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine/MG3GameManager.cs)
+[MG3Session.cs](MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine/MG3Session.cs)
 [MG3PlayerController.cs](MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine/MG3PlayerController.cs)
 [MG3Target.cs](MobileGameProject/Assets/Scripts/Microgames/MG3_Specifine/MG3Target.cs)
 
@@ -102,9 +106,10 @@ Arrays, lists or other collections together with searching, sorting or ordered d
 ### Primary student-authored scripts
 | |
 |-|
-[MG4GameManager.cs](MobileGameProject\Assets\Scripts\Microgames\MG4_USort\MG4GameManager.cs)
-[ColumnController.cs](MobileGameProject\Assets\Scripts\Microgames\MG4_USort\ColumnController.cs)
-[SlotController.cs](MobileGameProject\Assets\Scripts\Microgames\MG4_USort\SlotController.cs)
+[MG4GameManager.cs](MobileGameProject/Assets/Scripts/Microgames/MG4_USort/MG4GameManager.cs)
+[MG4Session.cs](MobileGameProject/Assets/Scripts/Microgames/MG4_USort/MG4Session.cs)
+[ColumnController.cs](MobileGameProject/Assets/Scripts/Microgames/MG4_USort/ColumnController.cs)
+[SlotController.cs](MobileGameProject/Assets/Scripts/Microgames/MG4_USort/SlotController.cs)
 
 ---
 
@@ -116,27 +121,23 @@ See [Framework.md](Documentation/Framework.md) for information on how the framew
 
 # Testing and Debugging
 
-See [Testing.md](Documentation/Testing.md).
+See [Testing.md](Documentation/Testing.md) for testing processes and evaluations.
 
-Supporting screenshots, logs, recordings or other evidence are stored in:
-
-`Evidence/Testing/`
+Supporting screenshots, recordings, and logs are stored in [Evidence/Testing](Evidence/Testing)
 
 ---
 
 # Performance and Optimisation
 
-See [Performance.md](Documentation/Performance.md).
+See [Performance.md](Documentation/Performance.md) for performance investigation and optimisation.
 
-Supporting profiler captures, measurements and related evidence are stored in:
-
-`Evidence/Performance/`
+Supporting profiler captures, measurements and related evidence are stored in [Evidence/Performance](Evidence/Performance)
 
 ---
 
 # References and Credits
 
-See [References and Credits](Documentation/References-and-Credits.md).
+See [References and Credits](Documentation/References-and-Credits.md) for links to documentation and websites referred to during development.
 
 ---
 
@@ -184,7 +185,7 @@ See [References and Credits](Documentation/References-and-Credits.md).
 
 **Git tag / release:**  [v0.1.1](https://github.com/rielvis/MOD010307_GitHub_Portfolio/releases/tag/v0.1.1)
 
-**Commit hash:**  98fbb05a403be9b163d20238ee10e3856d2feae4
+**Commit hash:**
 
 The version identified above is the version submitted for assessment.
 
