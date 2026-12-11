@@ -332,6 +332,6 @@
   ```
 
 ## AI Evaluation
-Briefly reflect on the usefulness and limitations of the AI assistance.
+I was initially hesitant to use AI, especially since this assignment's primary learning objective was knowing how to code independently. But as AI becomes more prevalent and inserted into workflows, I tried to demonstrate appropriate and capable use of AI while staying as independent from it as possible to show I learned how to author code myself.
 
-Do not duplicate information already recorded clearly in a pull request. Links may be used instead.
+Using AI proved to be helpful as a super-charged search engine when looking for what the Unity Engine and C# language is capable of. Code generation was limited as much as possible, but most code generated was generic and not specific to the project as the Office version of Copilot was primarily used. Declaring AI also seemed to take far longer than actually using it, which may be important to note as various administrations and organisations are requiring declaration of AI use across many types of narrative.
