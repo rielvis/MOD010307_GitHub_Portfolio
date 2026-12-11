@@ -24,7 +24,7 @@ The 3-number rating system, although intentionally simple, seemed to be too limi
 Some questions were skipped due to recording results from two players simultaneously, as well as having a limited amount of time for the playtest session. Skipped questions would have asked for specific notes or opinions on the games. And due to the limited facilitation of the playtest, some data may have also been missed from the record. In future, a good observer-to-playtester ratio should avoid having more playtesters than observers, such as 1:1 or 2:1.
 
 ### Results
-*Playtest Results: [MOD-MGP_W11_Playtest_Results.csv](Evidence\Testing\MOD-MGP_W11_Playtest_Results.csv)*
+*Playtest Results: [MOD-MGP_W11_Playtest_Results.csv](/Evidence/Testing/MOD-MGP_W11_Playtest_Results.csv)*
 
 After playtesting, the below faults were identified as a priority for investigation and resolution.
 
